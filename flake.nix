@@ -24,7 +24,7 @@
         ./registry.schema.json
       ];
       toolSrc = fs.toSource { root = ./.; fileset = toolFiles; };
-      testSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles ./tests ]; };
+      testSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles ./tests ./ci ]; };
 
       # Command name -> script.
       commands = {
@@ -81,6 +81,16 @@
           export HOME="$TMPDIR"
           export ST_REQUIRE_SYNCTHING=1
           pytest -q -p no:cacheprovider
+          touch "$out"
+        '';
+
+        # The personal-data gate over every file of the repository, not only
+        # the files that the suite reads.
+        scrub = pkgs.runCommand "syncthing-plane-scrub"
+          {
+            nativeBuildInputs = [ pkgs.python3 ];
+          } ''
+          python3 -B ${self}/ci/scrub_gate.py ${self}
           touch "$out"
         '';
 
