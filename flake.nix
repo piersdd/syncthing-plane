@@ -24,7 +24,8 @@
         ./registry.schema.json
       ];
       toolSrc = fs.toSource { root = ./.; fileset = toolFiles; };
-      testSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles ./tests ./ci ]; };
+      # The tests read the example registry, so it is part of the test source.
+      testSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles ./tests ./ci ./examples ]; };
 
       # Command name -> script.
       commands = {

@@ -1,0 +1,143 @@
+{
+  "defaults": {
+    "ignores": "base",
+    "rescanIntervalS": 3600,
+    "versioning": "none"
+  },
+  "devices": {
+    "alpha": {
+      "addresses": [
+        "tcp://alpha.example-tailnet.ts.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "workstation",
+      "id": "DS4PE67-MFKLPOW-M2FLSD3-ICTNFG3-TM54YFA-WCGVMCT-PNWBDA2-KVXFEA5",
+      "managed": "darwin",
+      "site": "site-a",
+      "versioning": "staggered-90d"
+    },
+    "beta": {
+      "addresses": [
+        "tcp://beta.example-tailnet.ts.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "workstation",
+      "id": "UIA2KMV-32KQY7L-L75C7BB-SYQNRYN-GLTJJTJ-DDSB25F-GJTOI3F-BMOIEQL",
+      "managed": "omarchy",
+      "site": "site-b",
+      "versioning": "exempt"
+    },
+    "nas-a": {
+      "addresses": [
+        "tcp://192.0.2.10:22000"
+      ],
+      "alwaysOn": true,
+      "class": "nas",
+      "id": "QNCVYPG-67DRI4O-RLJWG3Q-J4QJYVY-3HXVY2E-BKXJH7T-EF3NRD5-WZVHOQF",
+      "managed": "truenas",
+      "site": "site-a"
+    },
+    "nas-b": {
+      "addresses": [
+        "tcp://198.51.100.10:22000"
+      ],
+      "alwaysOn": true,
+      "class": "nas",
+      "id": "YGDNYCG-D3VX7JS-GFRGDLL-VVCQSIO-DTXYGGZ-RK2TM24-PCVNQHX-646LCQU",
+      "managed": "truenas",
+      "site": "site-b"
+    },
+    "phone": {
+      "addresses": [
+        "dynamic"
+      ],
+      "alwaysOn": false,
+      "class": "phone",
+      "id": "OZHE6UM-HAI7ZUZ-XWQHPUE-LBUTEVS-JW2BH7V-UCFKQX4-GJWNKWL-H3OAJQP",
+      "managed": "manual",
+      "site": "mobile"
+    }
+  },
+  "folders": {
+    "documents": {
+      "members": {
+        "@nas": "sendreceive",
+        "@workstations": "sendreceive"
+      },
+      "offsite": true,
+      "path": "documents",
+      "set": "shared"
+    },
+    "music": {
+      "members": {
+        "@nas": "sendreceive",
+        "alpha": "receiveonly"
+      },
+      "path": "media/music"
+    },
+    "notes": {
+      "members": {
+        "@workstations": "sendreceive",
+        "nas-b": "receiveencrypted"
+      },
+      "path": "notes",
+      "versioning": "staggered-90d"
+    },
+    "photos": {
+      "members": {
+        "@nas": "sendreceive",
+        "alpha": "sendreceive",
+        "phone": "sendreceive"
+      },
+      "minCopies": 3,
+      "offsite": true,
+      "path": "photos",
+      "set": "shared"
+    }
+  },
+  "groups": {
+    "nas": [
+      "nas-a",
+      "nas-b"
+    ],
+    "workstations": [
+      "alpha",
+      "beta"
+    ]
+  },
+  "ignoreSets": {
+    "base": [
+      ".DS_Store",
+      "._*",
+      "(?d).fseventsd",
+      "*.sync-conflict-*"
+    ]
+  },
+  "options": {
+    "globalAnnounceEnabled": false,
+    "localAnnounceEnabled": true,
+    "relaysEnabled": false
+  },
+  "retired": {
+    "devices": [
+      {
+        "id": "OFBZ6HP-B3GZQJN-5FVF6IH-A7X4PNQ-DXGFPXP-ETPJVUQ-ZAP2QDF-KFM4TAU",
+        "name": "gamma",
+        "retiredOn": "2026-01-15"
+      }
+    ],
+    "folders": [
+      "scratch"
+    ]
+  },
+  "schema": 1,
+  "serial": 7,
+  "versioningPolicies": {
+    "staggered-90d": {
+      "maxAgeDays": 90,
+      "type": "staggered"
+    }
+  }
+}
