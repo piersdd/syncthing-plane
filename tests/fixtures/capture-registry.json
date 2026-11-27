@@ -1,0 +1,432 @@
+{
+  "defaults": {
+    "ignores": "base",
+    "rescanIntervalS": 3600,
+    "versioning": "none"
+  },
+  "devices": {
+    "n-nas": {
+      "addresses": [
+        "tcp://tank-2.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "nas",
+      "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+      "managed": "truenas",
+      "site": "site-b"
+    },
+    "pad-01": {
+      "addresses": [
+        "dynamic"
+      ],
+      "alwaysOn": false,
+      "class": "mobile",
+      "id": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+      "managed": "manual",
+      "site": "mobile"
+    },
+    "phone-01": {
+      "addresses": [
+        "dynamic"
+      ],
+      "alwaysOn": false,
+      "class": "mobile",
+      "id": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+      "managed": "manual",
+      "site": "mobile"
+    },
+    "s-nas": {
+      "addresses": [
+        "tcp://tank1.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "nas",
+      "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+      "managed": "truenas",
+      "site": "site-a"
+    },
+    "vale": {
+      "addresses": [
+        "tcp://vale.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": false,
+      "class": "laptop",
+      "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+      "managed": "darwin",
+      "site": "mobile"
+    },
+    "vertex": {
+      "addresses": [
+        "tcp://vertex.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "workstation",
+      "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+      "managed": "darwin",
+      "site": "site-a",
+      "versioning": "exempt"
+    },
+    "vista": {
+      "addresses": [
+        "tcp://vista.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": false,
+      "class": "laptop",
+      "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+      "managed": "darwin",
+      "site": "mobile"
+    },
+    "warbler": {
+      "addresses": [
+        "tcp://warbler.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "workstation",
+      "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+      "managed": "darwin",
+      "site": "site-a",
+      "versioning": "staggered-1y"
+    }
+  },
+  "folders": {
+    "capture-in": {
+      "members": {
+        "@macs": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive",
+        "s-nas": "sendreceive"
+      },
+      "path": "work/capture-in"
+    },
+    "capture-out": {
+      "members": {
+        "@macs": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive",
+        "s-nas": "sendreceive"
+      },
+      "path": "work/capture-out"
+    },
+    "capture-raw": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "work/capture-raw"
+    },
+    "capture-tmp": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "work/capture-tmp"
+    },
+    "capture-tmp-old": {
+      "members": {
+        "@macs": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive",
+        "s-nas": "sendreceive"
+      },
+      "path": "work/capture-tmp-old"
+    },
+    "documents": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "shared/documents"
+    },
+    "fiction": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "shared/fiction"
+    },
+    "finds": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "shared/finds"
+    },
+    "fitness": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "shared/fitness"
+    },
+    "flyers": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "shared/flyers"
+    },
+    "fonts": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "shared/fonts"
+    },
+    "handbook": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "shared/handbook"
+    },
+    "library": {
+      "members": {
+        "@nas": "sendreceive",
+        "vale": "sendreceive",
+        "vertex": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "photo/Library"
+    },
+    "papers": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "shared/papers"
+    },
+    "photo-inbox": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "photo/inbox"
+    },
+    "photo-plans": {
+      "members": {
+        "@nas": "sendreceive",
+        "vale": "sendreceive",
+        "vertex": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "photo/plans"
+    },
+    "photo-proofs": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "photo-proofs"
+    },
+    "photo-proofs-trash": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "media/photo-proofs-trash"
+    },
+    "photo-store": {
+      "members": {
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "vale": "sendreceive",
+        "vertex": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "photo/store"
+    },
+    "shelf": {
+      "members": {
+        "@nas": "sendreceive",
+        "vertex": "sendreceive",
+        "vista": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "shared/shelf"
+    },
+    "software": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "shared/software"
+    },
+    "video-clips": {
+      "members": {
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive",
+        "s-nas": "sendreceive",
+        "vale": "sendreceive",
+        "vertex": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "video-open/clips"
+    },
+    "video-features": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "phone-01": "sendreceive"
+      },
+      "path": "video/features"
+    },
+    "video-misc": {
+      "members": {
+        "@nas": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive",
+        "vale": "sendreceive",
+        "vertex": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "video-open/misc"
+    },
+    "video-own": {
+      "members": {
+        "@macs": "sendreceive",
+        "s-nas": "sendreceive"
+      },
+      "path": "video/own"
+    },
+    "video-plans": {
+      "members": {
+        "@nas": "sendreceive",
+        "vale": "sendreceive",
+        "vertex": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "video/plans"
+    },
+    "video-queue": {
+      "members": {
+        "@macs": "sendreceive",
+        "pad-01": "sendreceive",
+        "phone-01": "sendreceive",
+        "s-nas": "sendreceive"
+      },
+      "path": "video-open/inbox"
+    },
+    "video-store": {
+      "members": {
+        "@nas": "sendreceive",
+        "vertex": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "video/store"
+    },
+    "work-code": {
+      "members": {
+        "@macs": "sendreceive"
+      },
+      "path": "work/code"
+    },
+    "work-rules": {
+      "members": {
+        "@macs": "sendreceive"
+      },
+      "path": "work/rules"
+    },
+    "work-stitch": {
+      "members": {
+        "s-nas": "sendreceive",
+        "vale": "sendreceive",
+        "vertex": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "work/Stitch-Studio"
+    }
+  },
+  "groups": {
+    "macs": [
+      "vale",
+      "vertex",
+      "vista",
+      "warbler"
+    ],
+    "nas": [
+      "n-nas",
+      "s-nas"
+    ]
+  },
+  "ignoreSets": {
+    "base": [
+      ".DS_Store",
+      "._*",
+      ".Spotlight-V100",
+      ".Trashes",
+      "(?d).fseventsd",
+      "*.sync-conflict-*"
+    ]
+  },
+  "options": {
+    "autoUpgradeIntervalH": 0,
+    "crashReportingEnabled": false,
+    "globalAnnounceEnabled": false,
+    "localAnnounceEnabled": true,
+    "natEnabled": false,
+    "relaysEnabled": false,
+    "urAccepted": -1
+  },
+  "retired": {
+    "devices": [
+      {
+        "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+        "name": "mica",
+        "retiredOn": "2026-01-15"
+      },
+      {
+        "id": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+        "name": "pilot",
+        "retiredOn": "2026-01-15"
+      },
+      {
+        "id": "HQCETWA-WOQDJZE-C2DPL6D-P7NGCNP-GOD5T7R-BTUGYTV-OUSFCRK-6NZ2VQM",
+        "name": "tundra",
+        "retiredOn": "2026-01-15"
+      }
+    ],
+    "folders": []
+  },
+  "schema": 1,
+  "serial": 1,
+  "versioningPolicies": {
+    "staggered-1y": {
+      "maxAgeDays": 365,
+      "type": "staggered"
+    }
+  }
+}

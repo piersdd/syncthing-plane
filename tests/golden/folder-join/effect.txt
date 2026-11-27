@@ -1,0 +1,11 @@
+class: R0      serial: 41 -> 42
+intent: folder join documents mica
+nodes changed: 7 of 7
+  mica      +folder documents (receiveonly) at shared/documents
+  tank-2    folder documents: +member mica
+  tank1     folder documents: +member mica
+  vale      folder documents: +member mica
+  vertex    folder documents: +member mica
+  vista     folder documents: +member mica
+  warbler   folder documents: +member mica
+removals: none          sendreceive copies: 6 -> 6

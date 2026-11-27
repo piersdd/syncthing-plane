@@ -1,0 +1,3821 @@
+{
+  "defaults": {
+    "device": {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    "folder": {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": false,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [],
+        "maxSingleEntrySize": 1024,
+        "maxTotalSize": 4096
+      }
+    },
+    "ignores": {
+      "lines": []
+    }
+  },
+  "devices": [
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "pilot",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "vista",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "HQCETWA-WOQDJZE-C2DPL6D-P7NGCNP-GOD5T7R-BTUGYTV-OUSFCRK-6NZ2VQM",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "tundra",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "vertex",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "warbler",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "pad-01",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "mica",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "tank1",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "phone-01",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "tank-2",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    },
+    {
+      "addresses": [
+        "dynamic"
+      ],
+      "allowedNetworks": [],
+      "autoAcceptFolders": false,
+      "certName": "",
+      "compression": "metadata",
+      "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+      "group": "",
+      "ignoredFolders": [],
+      "introducedBy": "",
+      "introducer": false,
+      "maxRecvKbps": 0,
+      "maxRequestKiB": 0,
+      "maxSendKbps": 0,
+      "name": "vale",
+      "numConnections": 0,
+      "paused": false,
+      "remoteGUIPort": 0,
+      "skipIntroductionRemovals": false,
+      "untrusted": false
+    }
+  ],
+  "folders": [
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "capture-in",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "capture-in-inbox",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/work/capture-in",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "capture-out",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "capture-out",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/work/capture-out",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "capture-raw",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "capture-raw-inbox",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/work/capture-raw",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "capture-tmp",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "capture-tmp",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/work/capture-tmp",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "capture-tmp-old",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "capture-tmp-old",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/work/capture-tmp-old",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "documents",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "documents",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/documents",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "fiction",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "fiction",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/fiction",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "finds",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "finds",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/finds",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "fitness",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "fitness",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/fitness",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "flyers",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "flyers",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/flyers",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "fonts",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "fonts",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/fonts",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "handbook",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "handbook",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/handbook",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "library",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "photo-Library",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/photo/Library",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "papers",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "papers",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/papers",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "photo-inbox",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "photo-inbox",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/photo/inbox",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "photo-plans",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "photo-plans",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/photo/plans",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "photo-proofs",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "photo-proofs",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/photo-proofs",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "photo-proofs-trash",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "photo-proofs-trash",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/media/photo-proofs-trash",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "photo-store",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "photo-store",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/photo/store",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "shelf",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "shelf",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/shelf",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "software",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "software",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/shared/software",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "video-clips",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "video-clips",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/video-open/clips",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "video-features",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "video-features",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/video/features",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "video-misc",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "video-misc",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/video-open/misc",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "video-own",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "video-own",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/video/own",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "video-plans",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "video-plans",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/video/plans",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "L2II2MF-CKHJ5X2-JGEB34U-O64IJBP-BKVVH4M-2C5SQOM-JC3JPMO-YTR73QE",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "U6YJK3S-LMB35QI-BNN4CAI-WU6FZMT-HNIQXYA-MH4FH2J-E57QPHW-XMEXWAH",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "video-queue",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "video-queue",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/video-open/inbox",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "video-store",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "video-store",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/video/store",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "work-code",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "work-code",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/work/code",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "work-rules",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "work-rules",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/work/rules",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    },
+    {
+      "autoNormalize": true,
+      "blockIndexing": true,
+      "blockPullOrder": "standard",
+      "caseSensitiveFS": false,
+      "copiers": 0,
+      "copyOwnershipFromParent": false,
+      "copyRangeMethod": "standard",
+      "devices": [
+        {
+          "deviceID": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        },
+        {
+          "deviceID": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "encryptionPassword": "",
+          "introducedBy": ""
+        }
+      ],
+      "disableFsync": false,
+      "disableSparseFiles": false,
+      "filesystemType": "basic",
+      "fsWatcherDelayS": 10,
+      "fsWatcherEnabled": true,
+      "fsWatcherTimeoutS": 0,
+      "group": "",
+      "hashers": 0,
+      "id": "work-stitch",
+      "ignoreDelete": false,
+      "ignorePerms": false,
+      "junctionsAsDirs": false,
+      "label": "work-stitch",
+      "markerName": ".stfolder",
+      "maxConcurrentWrites": 16,
+      "maxConflicts": 10,
+      "minDiskFree": {
+        "unit": "%",
+        "value": 1
+      },
+      "modTimeWindowS": 0,
+      "order": "random",
+      "path": "~/work/Stitch-Studio",
+      "paused": false,
+      "pullerDelayS": 1,
+      "pullerMaxPendingKiB": 0,
+      "pullerPauseS": 0,
+      "rescanIntervalS": 3600,
+      "scanProgressIntervalS": 0,
+      "sendOwnership": false,
+      "sendXattrs": false,
+      "syncOwnership": false,
+      "syncXattrs": true,
+      "type": "sendreceive",
+      "versioning": {
+        "cleanupIntervalS": 3600,
+        "fsPath": "",
+        "fsType": "basic",
+        "params": {},
+        "type": ""
+      },
+      "xattrFilter": {
+        "entries": [
+          {
+            "match": "system.nfs4_acl_xdr",
+            "permit": false
+          },
+          {
+            "match": "com.apple.provenance",
+            "permit": false
+          }
+        ],
+        "maxSingleEntrySize": 2097152,
+        "maxTotalSize": 10485760
+      }
+    }
+  ],
+  "gui": {
+    "address": "127.0.0.1:8384",
+    "authMode": "static",
+    "enabled": true,
+    "insecureAdminAccess": false,
+    "insecureAllowFrameLoading": false,
+    "insecureSkipHostcheck": true,
+    "metricsWithoutAuth": false,
+    "sendBasicAuthPrompt": false,
+    "sessionCookieDurationS": 604800,
+    "sessionCookiePath": "/",
+    "theme": "default",
+    "unixSocketPermissions": "",
+    "useTLS": false
+  },
+  "options": {
+    "alwaysLocalNets": [
+      "192.0.2.0/24",
+      "198.51.100.0/24"
+    ],
+    "announceLANAddresses": true,
+    "auditEnabled": false,
+    "auditFile": "",
+    "autoUpgradeIntervalH": 12,
+    "connectionLimitEnough": 0,
+    "connectionLimitMax": 0,
+    "connectionPriorityQuicLan": 15,
+    "connectionPriorityQuicWan": 35,
+    "connectionPriorityRelay": 70,
+    "connectionPriorityTcpLan": 25,
+    "connectionPriorityTcpWan": 45,
+    "connectionPriorityUpgradeThreshold": 0,
+    "crURL": "https://crash.syncthing.net/newcrash",
+    "crashReportingEnabled": true,
+    "featureFlags": [],
+    "globalAnnounceEnabled": true,
+    "globalAnnounceServers": [
+      "default"
+    ],
+    "keepTemporariesH": 24,
+    "limitBandwidthInLan": false,
+    "listenAddresses": [
+      "default"
+    ],
+    "localAnnounceEnabled": true,
+    "localAnnounceMCAddr": "[ff12::8384]:21027",
+    "localAnnouncePort": 21027,
+    "maxConcurrentIncomingRequestKiB": 0,
+    "maxFolderConcurrency": 0,
+    "maxRecvKbps": 0,
+    "maxSendKbps": 0,
+    "minHomeDiskFree": {
+      "unit": "%",
+      "value": 1
+    },
+    "natEnabled": false,
+    "natLeaseMinutes": 60,
+    "natRenewalMinutes": 30,
+    "natTimeoutSeconds": 10,
+    "overwriteRemoteDeviceNamesOnConnect": false,
+    "progressUpdateIntervalS": 5,
+    "reconnectionIntervalS": 20,
+    "relayReconnectIntervalM": 10,
+    "relaysEnabled": false,
+    "releasesURL": "https://upgrades.syncthing.net/meta.json",
+    "sendFullIndexOnUpgrade": false,
+    "setLowPriority": false,
+    "startBrowser": true,
+    "stunKeepaliveMinS": 20,
+    "stunKeepaliveStartS": 180,
+    "stunServers": [
+      "default"
+    ],
+    "tempIndexMinBlocks": 10,
+    "trafficClass": 0,
+    "unackedNotificationIDs": [],
+    "upgradeToPreReleases": false,
+    "urAccepted": -1,
+    "urInitialDelayS": 1800,
+    "urPostInsecurely": false,
+    "urSeen": 0,
+    "urURL": "https://data.syncthing.net/newdata",
+    "urUniqueId": ""
+  },
+  "remoteIgnoredDevices": [],
+  "version": 52
+}

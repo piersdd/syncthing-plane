@@ -1,0 +1,79 @@
+# Validation lane for starbase/syncthing-plane on the Starbase Woodpecker.
+#
+# Where it runs: the `starbase` organisation agents, labels
+# `estate=starbase`, `platform=linux/amd64`, `backend=docker`, one workflow
+# at a time.
+#
+# Secret-free by construction. The flake has one input, public nixpkgs, so the
+# lane needs no fetch credential. Do not add a secret or a `from_secret` to
+# it: a pull request run executes the pull request's own copy of this file.
+#
+# What it checks: every check the flake declares for x86_64-linux. Today that
+# is the test suite (with a real Syncthing daemon on loopback) and the
+# packaged commands. A new check in `flake.nix` runs here with no edit to this
+# file.
+#
+# What it does not check: nothing here contacts a real Syncthing estate. The
+# tests use synthetic fixtures and daemons that the suite starts itself.
+#
+# A green status on a pull request that changes this file is not evidence,
+# because the pull request ran its own copy. Run `nix flake check` locally for
+# such a change.
+#
+# Woodpecker posts its own commit status to the forge. No step pushes,
+# comments or merges.
+when:
+  # Push runs on `main` only, so a pull request branch does not run twice.
+  - event: push
+    branch: main
+  - event: pull_request
+
+labels:
+  platform: linux/amd64
+  backend: docker
+  estate: starbase
+
+concurrency: 1
+
+# Every image names its registry and a digest.
+clone:
+  - name: clone
+    image: docker.io/woodpeckerci/plugin-git:2.10.1@sha256:550075c844fcec0af41d9d28f9860aa5d8c43e1e9419be4b9266dc02c2f29804
+    settings:
+      partial: false
+
+steps:
+  - name: check
+    image: docker.io/nixos/nix:2.35.2@sha256:7a007c766426c1877758ddc5cb87a965ac131fc78c582ce0083d922d51ae945c
+    environment:
+      # No user namespaces in the step container.
+      NIX_CONFIG: |
+        experimental-features = nix-command flakes
+        sandbox = false
+        cores = 3
+        max-jobs = 2
+    commands:
+      - |
+        set -e
+        git config --global --add safe.directory "$CI_WORKSPACE"
+        nix --version
+
+        # Every declared system evaluates. The builds below are x86_64-linux
+        # only, and a system the pinned nixpkgs drops would otherwise stay
+        # green.
+        nix flake show --all-systems --no-write-lock-file > /dev/null
+
+        # The check set comes from the flake. One build per check keeps
+        # memory flat.
+        checks="$(nix eval --raw --no-write-lock-file .#checks.x86_64-linux \
+          --apply 'cs: builtins.concatStringsSep " " (builtins.attrNames cs)')"
+        failed=""
+        for c in $checks; do
+          echo "=== $c"
+          nix build --no-write-lock-file ".#checks.x86_64-linux.$c" -L --no-link --print-out-paths \
+            || failed="$failed $c"
+        done
+        if [ -n "$failed" ]; then
+          echo "FAILED:$failed" >&2
+          exit 1
+        fi

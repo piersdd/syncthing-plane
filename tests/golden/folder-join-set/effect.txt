@@ -1,0 +1,11 @@
+class: R0      serial: 41 -> 42
+intent: folder join @shared mica
+nodes changed: 7 of 7
+  mica      +folder documents (receiveonly) at shared/documents; +folder shelf (receiveonly) at shared/shelf
+  tank-2    folder documents: +member mica
+  tank1     folder documents: +member mica; folder shelf: +member mica
+  vale      folder documents: +member mica
+  vertex    folder documents: +member mica; folder shelf: +member mica
+  vista     folder documents: +member mica; folder shelf: +member mica
+  warbler   folder documents: +member mica; folder shelf: +member mica
+removals: none          sendreceive copies: documents 6 -> 6, shelf 4 -> 4

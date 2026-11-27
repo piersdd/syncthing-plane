@@ -1,0 +1,167 @@
+{
+  "defaults": {
+    "ignores": "base",
+    "rescanIntervalS": 3600,
+    "versioning": "none"
+  },
+  "devices": {
+    "mica": {
+      "addresses": [
+        "tcp://mica.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "workstation",
+      "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+      "managed": "darwin",
+      "site": "site-a",
+      "versioning": "exempt"
+    },
+    "tank-2": {
+      "addresses": [
+        "tcp://tank-2.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "nas",
+      "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+      "managed": "truenas",
+      "site": "site-b"
+    },
+    "tank1": {
+      "addresses": [
+        "tcp://tank1.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "nas",
+      "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+      "managed": "truenas",
+      "site": "site-a"
+    },
+    "vale": {
+      "addresses": [
+        "tcp://vale.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": false,
+      "class": "laptop",
+      "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+      "managed": "darwin",
+      "site": "mobile"
+    },
+    "vertex": {
+      "addresses": [
+        "tcp://vertex.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": false,
+      "class": "laptop",
+      "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+      "managed": "darwin",
+      "site": "mobile"
+    },
+    "vista": {
+      "addresses": [
+        "tcp://vista.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": false,
+      "class": "laptop",
+      "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+      "managed": "darwin",
+      "site": "mobile"
+    },
+    "warbler": {
+      "addresses": [
+        "tcp://warbler.example.net:22000",
+        "dynamic"
+      ],
+      "alwaysOn": true,
+      "class": "workstation",
+      "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+      "managed": "darwin",
+      "site": "site-a",
+      "versioning": "staggered-1y"
+    }
+  },
+  "folders": {
+    "documents": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "mica": "receiveonly"
+      },
+      "path": "shared/documents",
+      "set": "shared"
+    },
+    "fiction": {
+      "members": {
+        "@macs": "sendreceive",
+        "@nas": "sendreceive",
+        "mica": "receiveonly"
+      },
+      "path": "shared/fiction",
+      "set": "shared"
+    },
+    "photo-proofs": {
+      "members": {
+        "@macs": "sendreceive",
+        "mica": "receiveonly",
+        "tank1": "sendreceive"
+      },
+      "path": "photo-proofs",
+      "set": "photo"
+    },
+    "shelf": {
+      "members": {
+        "mica": "receiveonly",
+        "tank1": "sendreceive",
+        "vertex": "sendreceive",
+        "vista": "sendreceive",
+        "warbler": "sendreceive"
+      },
+      "path": "shared/shelf",
+      "set": "shared"
+    }
+  },
+  "groups": {
+    "macs": [
+      "vale",
+      "vertex",
+      "vista",
+      "warbler"
+    ],
+    "nas": [
+      "tank-2",
+      "tank1"
+    ]
+  },
+  "ignoreSets": {
+    "base": [
+      ".DS_Store",
+      "._*",
+      ".Spotlight-V100",
+      ".Trashes",
+      "(?d).fseventsd",
+      "*.sync-conflict-*"
+    ]
+  },
+  "options": {
+    "globalAnnounceEnabled": false,
+    "localAnnounceEnabled": true,
+    "relaysEnabled": false
+  },
+  "retired": {
+    "devices": [],
+    "folders": []
+  },
+  "schema": 1,
+  "serial": 42,
+  "versioningPolicies": {
+    "staggered-1y": {
+      "maxAgeDays": 365,
+      "type": "staggered"
+    }
+  }
+}

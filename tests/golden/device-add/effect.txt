@@ -1,0 +1,4 @@
+class: R0      serial: 41 -> 42
+intent: device add tundra
+nodes changed: 0 of 8
+removals: none          sendreceive copies: no folder changed

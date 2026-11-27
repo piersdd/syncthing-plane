@@ -1,0 +1,1782 @@
+{
+  "device-rekey": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "DLXNT76-VP7STPF-HJBJJA5-LGMU3PA-MKNCBY5-CTBCFMP-Y3DFGIM-FHCDWA5",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vista": {
+          "addresses": [
+            "tcp://vista.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "receiveonly"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "photo-proofs": {
+          "members": {
+            "@macs": "sendreceive",
+            "mica": "receiveonly",
+            "tank1": "sendreceive"
+          },
+          "path": "photo-proofs",
+          "set": "photo"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "vista": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "vista",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [
+          {
+            "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+            "name": "vale",
+            "retiredOn": "2026-11-25"
+          }
+        ],
+        "folders": []
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "device",
+      "rekey",
+      "vale",
+      "--from-node",
+      "vale",
+      "--date",
+      "2026-11-25"
+    ],
+    "class": "R2",
+    "effect": "class: R2      serial: 41 -> 42\nintent: device rekey vale\nnodes changed: 6 of 7\nconfig changes:\n  mica      device id vale\n  tank-2    device id vale\n  tank1     device id vale\n  vertex    device id vale\n  vista     device id vale\n  warbler   device id vale\nremovals: none          sendreceive copies: no folder changed\n",
+    "intent": "device rekey vale",
+    "shim": "pilot"
+  },
+  "device-retire": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "receiveonly"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "photo-proofs": {
+          "members": {
+            "@macs": "sendreceive",
+            "mica": "receiveonly",
+            "tank1": "sendreceive"
+          },
+          "path": "photo-proofs",
+          "set": "photo"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [
+          {
+            "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+            "name": "vista",
+            "retiredOn": "2026-11-25"
+          }
+        ],
+        "folders": []
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "device",
+      "retire",
+      "vista",
+      "--date",
+      "2026-11-25"
+    ],
+    "class": "R2",
+    "effect": "class: R2      serial: 41 -> 42\nintent: device retire vista\nnodes changed: 7 of 7\n  mica      folder fiction: -member vista; folder photo-proofs: -member vista\n  tank-2    folder documents: -member vista; folder fiction: -member vista\n  tank1     folder documents: -member vista; folder fiction: -member vista; folder photo-proofs: -member vista; folder shelf: -member vista\n  vale      folder documents: -member vista; folder fiction: -member vista; folder photo-proofs: -member vista\n  vertex    folder documents: -member vista; folder fiction: -member vista; folder photo-proofs: -member vista; folder shelf: -member vista\n  vista     -folder documents; -folder fiction; -folder photo-proofs; -folder shelf\n  warbler   folder documents: -member vista; folder fiction: -member vista; folder photo-proofs: -member vista; folder shelf: -member vista\nremovals: 23          sendreceive copies: documents 6 -> 5, fiction 6 -> 5, photo-proofs 5 -> 4, shelf 4 -> 3\n",
+    "intent": "device retire vista"
+  },
+  "device-set-address": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "quic://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vista": {
+          "addresses": [
+            "tcp://vista.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "receiveonly"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "photo-proofs": {
+          "members": {
+            "@macs": "sendreceive",
+            "mica": "receiveonly",
+            "tank1": "sendreceive"
+          },
+          "path": "photo-proofs",
+          "set": "photo"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "vista": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "vista",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [],
+        "folders": []
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "device",
+      "set-address",
+      "vale",
+      "--address",
+      "tcp://vale.example.net:22000",
+      "--address",
+      "quic://vale.example.net:22000",
+      "--address",
+      "dynamic"
+    ],
+    "class": "R1",
+    "effect": "class: R1      serial: 41 -> 42\nintent: device set-address vale\nnodes changed: 6 of 7\nconfig changes:\n  mica      device addresses vale\n  tank-2    device addresses vale\n  tank1     device addresses vale\n  vertex    device addresses vale\n  vista     device addresses vale\n  warbler   device addresses vale\nremovals: none          sendreceive copies: no folder changed\n",
+    "intent": "device set-address vale"
+  },
+  "device-set-site": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "managed": "darwin",
+          "site": "site-a"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vista": {
+          "addresses": [
+            "tcp://vista.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "receiveonly"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "photo-proofs": {
+          "members": {
+            "@macs": "sendreceive",
+            "mica": "receiveonly",
+            "tank1": "sendreceive"
+          },
+          "path": "photo-proofs",
+          "set": "photo"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "vista": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "vista",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [],
+        "folders": []
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "device",
+      "set-site",
+      "vale",
+      "site-a"
+    ],
+    "class": "R1",
+    "effect": "class: R1      serial: 41 -> 42\nintent: device set-site vale\nnodes changed: 0 of 7\nremovals: none          sendreceive copies: no folder changed\n",
+    "intent": "device set-site vale"
+  },
+  "folder-add": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vista": {
+          "addresses": [
+            "tcp://vista.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "receiveonly"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "notes": {
+          "members": {
+            "@macs": "sendreceive",
+            "tank1": "sendreceive"
+          },
+          "path": "shared/notes",
+          "set": "shared"
+        },
+        "photo-proofs": {
+          "members": {
+            "@macs": "sendreceive",
+            "mica": "receiveonly",
+            "tank1": "sendreceive"
+          },
+          "path": "photo-proofs",
+          "set": "photo"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "vista": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "vista",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [],
+        "folders": []
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "folder",
+      "add",
+      "notes",
+      "--path",
+      "shared/notes",
+      "--member",
+      "@macs=sendreceive",
+      "--member",
+      "tank1=sendreceive",
+      "--set",
+      "shared"
+    ],
+    "class": "R2",
+    "effect": "class: R2      serial: 41 -> 42\nintent: folder add notes\nnodes changed: 5 of 7\n  tank1     +folder notes (sendreceive) at shared/notes\n  vale      +folder notes (sendreceive) at shared/notes\n  vertex    +folder notes (sendreceive) at shared/notes\n  vista     +folder notes (sendreceive) at shared/notes\n  warbler   +folder notes (sendreceive) at shared/notes\nremovals: none          sendreceive copies: 0 -> 5\n",
+    "intent": "folder add notes"
+  },
+  "folder-leave": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vista": {
+          "addresses": [
+            "tcp://vista.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "receiveonly"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "photo-proofs": {
+          "members": {
+            "@macs": "sendreceive",
+            "mica": "receiveonly",
+            "tank1": "sendreceive"
+          },
+          "path": "photo-proofs",
+          "set": "photo"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "vista",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [],
+        "folders": []
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "folder",
+      "leave",
+      "shelf",
+      "vista"
+    ],
+    "class": "R2",
+    "effect": "class: R2      serial: 41 -> 42\nintent: folder leave shelf vista\nnodes changed: 4 of 7\n  tank1     folder shelf: -member vista\n  vertex    folder shelf: -member vista\n  vista     -folder shelf\n  warbler   folder shelf: -member vista\nremovals: 4          sendreceive copies: 4 -> 3\n",
+    "intent": "folder leave shelf vista"
+  },
+  "folder-promote": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vista": {
+          "addresses": [
+            "tcp://vista.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "sendreceive"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "photo-proofs": {
+          "members": {
+            "@macs": "sendreceive",
+            "mica": "receiveonly",
+            "tank1": "sendreceive"
+          },
+          "path": "photo-proofs",
+          "set": "photo"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "vista": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "vista",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [],
+        "folders": []
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "folder",
+      "promote",
+      "fiction",
+      "mica"
+    ],
+    "class": "R1",
+    "effect": "class: R1      serial: 41 -> 42\nintent: folder promote fiction mica\nnodes changed: 1 of 7\n  mica   folder fiction: type receiveonly -> sendreceive\nremovals: none          sendreceive copies: 6 -> 7\n",
+    "intent": "folder promote fiction mica"
+  },
+  "folder-retire": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vista": {
+          "addresses": [
+            "tcp://vista.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "receiveonly"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "vista": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "vista",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [],
+        "folders": [
+          "photo-proofs"
+        ]
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "folder",
+      "retire",
+      "photo-proofs"
+    ],
+    "class": "R2",
+    "effect": "class: R2      serial: 41 -> 42\nintent: folder retire photo-proofs\nnodes changed: 6 of 7\n  mica      -folder photo-proofs\n  tank1     -folder photo-proofs\n  vale      -folder photo-proofs\n  vertex    -folder photo-proofs\n  vista     -folder photo-proofs\n  warbler   -folder photo-proofs\nremovals: 6          sendreceive copies: 5 -> 0\n",
+    "intent": "folder retire photo-proofs"
+  },
+  "ignore-add": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vista": {
+          "addresses": [
+            "tcp://vista.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "receiveonly"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "photo-proofs": {
+          "members": {
+            "@macs": "sendreceive",
+            "mica": "receiveonly",
+            "tank1": "sendreceive"
+          },
+          "path": "photo-proofs",
+          "set": "photo"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "vista": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "vista",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*",
+          "*.tmp"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [],
+        "folders": []
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "ignore",
+      "add",
+      "base",
+      "*.tmp"
+    ],
+    "class": "R1",
+    "effect": "class: R1      serial: 41 -> 42\nintent: ignore add base *.tmp\nnodes changed: 7 of 7\nconfig changes:\n  mica      ignores fiction; ignores photo-proofs\n  tank-2    ignores documents; ignores fiction\n  tank1     ignores documents; ignores fiction; ignores photo-proofs; ignores shelf\n  vale      ignores documents; ignores fiction; ignores photo-proofs\n  vertex    ignores documents; ignores fiction; ignores photo-proofs; ignores shelf\n  vista     ignores documents; ignores fiction; ignores photo-proofs; ignores shelf\n  warbler   ignores documents; ignores fiction; ignores photo-proofs; ignores shelf\nremovals: none          sendreceive copies: no folder changed\n",
+    "intent": "ignore add base *.tmp"
+  },
+  "policy-set": {
+    "after": {
+      "defaults": {
+        "ignores": "base",
+        "rescanIntervalS": 3600,
+        "versioning": "none"
+      },
+      "devices": {
+        "mica": {
+          "addresses": [
+            "tcp://mica.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "MKE7M5I-2M5GTZM-Q6CSXQX-BF6IPKJ-H3DVNHX-RJIM4ZI-5VTD2FP-7DH3OAF",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "exempt"
+        },
+        "tank-2": {
+          "addresses": [
+            "tcp://tank-2.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "4H37YTQ-OA3VRSQ-XKBQ65T-UUU7BNT-LSVXTBE-PDURUBO-4P54SIS-ZWUZMAZ",
+          "managed": "truenas",
+          "site": "site-b"
+        },
+        "tank1": {
+          "addresses": [
+            "tcp://tank1.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "nas",
+          "id": "OP77IJO-BWHNJVU-HXIPFNL-WDD4OR3-7GFH24T-XBPB66S-VE3LOUG-ZOWXLQK",
+          "managed": "truenas",
+          "site": "site-a"
+        },
+        "vale": {
+          "addresses": [
+            "tcp://vale.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "4LUAY7Z-733KHPS-LOVTK5T-5OEJT2K-Z2YKAYD-B3KPTO5-JHJOFGX-Y674RAP",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vertex": {
+          "addresses": [
+            "tcp://vertex.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "IJXFV55-LPBTCYC-NZ2SWAD-C7BWYGW-G3ZXKHJ-WLT2J5S-S4X6TRU-IWSJ2Q6",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "vista": {
+          "addresses": [
+            "tcp://vista.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": false,
+          "class": "laptop",
+          "id": "HAKNJ6N-VHE4SK5-T7V2V7B-SRTS2CJ-JC2FOHV-SUNTRIN-Q36U6OO-VF5VVA7",
+          "managed": "darwin",
+          "site": "mobile"
+        },
+        "warbler": {
+          "addresses": [
+            "tcp://warbler.example.net:22000",
+            "dynamic"
+          ],
+          "alwaysOn": true,
+          "class": "workstation",
+          "id": "LUJ75SJ-VBZGX4J-KEV547I-XF6LWJJ-XLHOOEJ-UZJTIMO-AR7RPSB-SQGSGQX",
+          "managed": "darwin",
+          "site": "site-a",
+          "versioning": "staggered-1y"
+        }
+      },
+      "folders": {
+        "documents": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive"
+          },
+          "path": "shared/documents",
+          "set": "shared"
+        },
+        "fiction": {
+          "members": {
+            "@macs": "sendreceive",
+            "@nas": "sendreceive",
+            "mica": "receiveonly"
+          },
+          "path": "shared/fiction",
+          "set": "shared"
+        },
+        "photo-proofs": {
+          "members": {
+            "@macs": "sendreceive",
+            "mica": "receiveonly",
+            "tank1": "sendreceive"
+          },
+          "path": "photo-proofs",
+          "set": "photo"
+        },
+        "shelf": {
+          "members": {
+            "tank1": "sendreceive",
+            "vertex": "sendreceive",
+            "vista": "sendreceive",
+            "warbler": "sendreceive"
+          },
+          "path": "shared/shelf",
+          "set": "shared",
+          "versioning": "staggered-1y"
+        }
+      },
+      "groups": {
+        "macs": [
+          "vale",
+          "vertex",
+          "vista",
+          "warbler"
+        ],
+        "nas": [
+          "tank-2",
+          "tank1"
+        ]
+      },
+      "ignoreSets": {
+        "base": [
+          ".DS_Store",
+          "._*",
+          ".Spotlight-V100",
+          ".Trashes",
+          "(?d).fseventsd",
+          "*.sync-conflict-*"
+        ]
+      },
+      "options": {
+        "globalAnnounceEnabled": false,
+        "localAnnounceEnabled": true,
+        "relaysEnabled": false
+      },
+      "retired": {
+        "devices": [],
+        "folders": []
+      },
+      "schema": 1,
+      "serial": 42,
+      "versioningPolicies": {
+        "staggered-1y": {
+          "maxAgeDays": 365,
+          "type": "staggered"
+        }
+      }
+    },
+    "args": [
+      "policy",
+      "set",
+      "versioning",
+      "folder",
+      "shelf",
+      "staggered-1y"
+    ],
+    "class": "R1",
+    "effect": "class: R1      serial: 41 -> 42\nintent: policy set versioning folder shelf staggered-1y\nnodes changed: 3 of 7\nconfig changes:\n  tank1    versioning shelf\n  vertex   versioning shelf\n  vista    versioning shelf\nremovals: none          sendreceive copies: 4 -> 4\n",
+    "intent": "policy set versioning folder shelf staggered-1y"
+  }
+}

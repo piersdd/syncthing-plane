@@ -1,0 +1,281 @@
+{
+  "$defs": {
+    "deviceId": {
+      "pattern": "^[A-Z2-7]{7}(-[A-Z2-7]{7}){7}$",
+      "type": "string"
+    },
+    "deviceRow": {
+      "additionalProperties": false,
+      "properties": {
+        "addresses": {
+          "items": {
+            "pattern": "^(?:dynamic|(?:tcp|quic)://(?:\\[[0-9A-Fa-f:.]+\\]|[A-Za-z0-9]+(?:-+[A-Za-z0-9]+)*(?:\\.[A-Za-z0-9]+(?:-+[A-Za-z0-9]+)*)*)(?::(?:[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?)$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "alwaysOn": {
+          "type": "boolean"
+        },
+        "class": {
+          "$ref": "#/$defs/name"
+        },
+        "id": {
+          "$ref": "#/$defs/deviceId"
+        },
+        "managed": {
+          "enum": [
+            "darwin",
+            "omarchy",
+            "truenas",
+            "manual"
+          ]
+        },
+        "site": {
+          "$ref": "#/$defs/name"
+        },
+        "versioning": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "class",
+        "site",
+        "managed",
+        "alwaysOn",
+        "addresses"
+      ],
+      "type": "object"
+    },
+    "folderId": {
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "type": "string"
+    },
+    "folderRow": {
+      "additionalProperties": false,
+      "properties": {
+        "ignores": {
+          "type": "string"
+        },
+        "members": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^@?[a-z0-9][a-z0-9-]*$": {
+              "$ref": "#/$defs/folderType"
+            }
+          },
+          "type": "object"
+        },
+        "minCopies": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "offsite": {
+          "type": "boolean"
+        },
+        "path": {
+          "pattern": "^(?!~)(?![\\s\\S]*[\\x00-\\x1f\\x7f])(?!(?:.*/)?\\.\\.?(?:/|$))[^/\\x00-\\x1f\\x7f]+(?:/[^/\\x00-\\x1f\\x7f]+)*$",
+          "type": "string"
+        },
+        "set": {
+          "$ref": "#/$defs/name"
+        },
+        "versioning": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "members"
+      ],
+      "type": "object"
+    },
+    "folderType": {
+      "enum": [
+        "sendreceive",
+        "sendonly",
+        "receiveonly",
+        "receiveencrypted"
+      ]
+    },
+    "name": {
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "type": "string"
+    },
+    "retiredDevice": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/deviceId"
+        },
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "retiredOn": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "retiredOn"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "defaults": {
+      "additionalProperties": false,
+      "properties": {
+        "ignores": {
+          "$ref": "#/$defs/name"
+        },
+        "rescanIntervalS": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "versioning": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "devices": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9][a-z0-9-]*$": {
+          "$ref": "#/$defs/deviceRow"
+        }
+      },
+      "type": "object"
+    },
+    "folders": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9][a-z0-9._-]*$": {
+          "$ref": "#/$defs/folderRow"
+        }
+      },
+      "type": "object"
+    },
+    "groups": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z0-9][a-z0-9-]*$": {
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "type": "object"
+    },
+    "ignoreSets": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(?!none$)[a-z0-9][a-z0-9-]*$": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "options": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "string",
+          "integer",
+          "boolean",
+          "array"
+        ]
+      },
+      "type": "object"
+    },
+    "retired": {
+      "additionalProperties": false,
+      "properties": {
+        "devices": {
+          "items": {
+            "$ref": "#/$defs/retiredDevice"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "folders": {
+          "items": {
+            "$ref": "#/$defs/folderId"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "devices",
+        "folders"
+      ],
+      "type": "object"
+    },
+    "schema": {
+      "const": 1,
+      "type": "integer"
+    },
+    "serial": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "versioningPolicies": {
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(?!(?:none|exempt)$)[a-z0-9][a-z0-9-]*$": {
+          "additionalProperties": {
+            "type": [
+              "integer",
+              "string",
+              "boolean"
+            ]
+          },
+          "properties": {
+            "type": {
+              "enum": [
+                "simple",
+                "staggered",
+                "trashcan",
+                "external"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "serial",
+    "defaults",
+    "ignoreSets",
+    "versioningPolicies",
+    "options",
+    "devices",
+    "groups",
+    "folders",
+    "retired"
+  ],
+  "type": "object"
+}
