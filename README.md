@@ -177,6 +177,7 @@ Rules for one registry:
 | Invariant | Rule |
 |---|---|
 | `device-id-check-characters` | Each device ID has valid check characters. |
+| `device-id-canonical` | Each device ID is in the spelling that Syncthing stores: its unused bits are zero. |
 | `device-id-unique` | No two devices share an ID. |
 | `retired-id-returns` | No device uses a retired ID, no folder uses a retired folder ID, and no change removes a retired entry. |
 | `member-resolves` | Each member names a known device or group, and a device has one type per folder. |

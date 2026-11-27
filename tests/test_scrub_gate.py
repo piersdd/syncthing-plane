@@ -293,6 +293,7 @@ def test_allowlist_holds_valid_distinct_ids():
     import registry_model
     assert ALLOWED and len(set(ALLOWED)) == len(ALLOWED)
     assert all(registry_model.device_id_ok(value) for value in ALLOWED)
+    assert all(registry_model.device_id_canonical(value) for value in ALLOWED)
 
 
 def test_the_repository_passes_its_own_gate():

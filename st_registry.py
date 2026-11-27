@@ -10,7 +10,8 @@ ST_REGISTRY_SSH sets the command that reads a device ID, split with shlex.
 The default is ssh -o BatchMode=yes. The CLI appends
 <host> syncthing device-id, refuses a missing or empty first word before
 exec, and expects one ID line (device-id-source). The ID must have valid
-check characters (device-id-check-characters).
+check characters (device-id-check-characters) and the spelling that
+Syncthing stores (device-id-canonical).
 
 Device add requires a new name (device-name-unique), and rekey requires an
 existing device (unknown-device). Folder add refuses sendonly and duplicate
@@ -53,7 +54,7 @@ def fetch_device_id(host, name):
     try:
         return model.normalise_device_id(lines[0])
     except model.RegistryError as e:
-        raise model.RegistryError('device-id-check-characters', f'invalid ID for {name}') from e
+        raise model.RegistryError(e.invariant, f'invalid ID for {name}') from e
 
 
 def cmd_device_add(args, reg):

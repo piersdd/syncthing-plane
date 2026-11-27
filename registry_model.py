@@ -5,8 +5,9 @@ then checks registry invariants (schema, utf-8, control-character,
 canonical-form). Registry file read failures report registry-readable
 errors. Atomic replacement reports registry-writable errors.
 
-Device IDs have valid check characters and are unique
-(device-id-check-characters, device-id-unique). Retired entries stay retired
+Device IDs have valid check characters, are in the spelling that Syncthing
+stores, and are unique (device-id-check-characters, device-id-canonical,
+device-id-unique). Retired entries stay retired
 (retired-id-returns), and departing device IDs need a retirement entry
 (device-id-retired). Members and named policies resolve (member-resolves,
 versioning-resolves, ignores-resolves). The versioning value exempt belongs
@@ -57,6 +58,7 @@ CONTROL = re.compile(r'[\x00-\x1f\x7f-\x9f\u200b-\u200d\u2028\u2029\u202a-\u202e
 class RegistryError(Exception):
     def __init__(self, invariant, message):
         super().__init__(f"{message} [invariant: {invariant}]")
+        self.invariant = invariant
 
 
 # Syncthing lib/protocol/luhn.go: luhn32 and luhnBase32. "Doesn't follow
@@ -78,10 +80,23 @@ def device_id_ok(dashed):
             and all(luhn32(raw[i:i+13]) == raw[i+13] for i in range(0, 56, 14)))
 
 
+def device_id_canonical(dashed):
+    """True when the unused bits of a device ID are zero.
+
+    A device ID is 32 bytes: 256 bits. Its 52 data characters hold 260 bits, so
+    the last data character carries 4 unused bits. Syncthing drops them when it
+    reads an ID and writes the ID back in another spelling. A registry that
+    holds the first spelling never matches the daemon.
+    """
+    return ALPHABET.index(dashed.replace('-', '')[54]) % 16 == 0
+
+
 def normalise_device_id(raw):
     raw = raw.strip('=').upper().translate(str.maketrans({'0': 'O', '1': 'I', '8': 'B', '-': None, ' ': None}))
     if not device_id_ok(raw):
         raise RegistryError('device-id-check-characters', 'invalid device ID')
+    if not device_id_canonical(raw):
+        raise RegistryError('device-id-canonical', 'device ID is not in the spelling that Syncthing stores')
     return '-'.join(raw[i:i+7] for i in range(0, 56, 7))
 
 
@@ -419,6 +434,7 @@ def check(reg, declared=True):
     ids = {}
     for name, row in reg['devices'].items():
         if not device_id_ok(row['id']): raise RegistryError('device-id-check-characters', f'invalid ID for {name}')
+        if not device_id_canonical(row['id']): raise RegistryError('device-id-canonical', f'ID for {name} is not in the spelling that Syncthing stores')
         if row['id'] in ids: raise RegistryError('device-id-unique', f'{name} and {ids[row["id"]]} share an ID')
         ids[row['id']] = name
     retired_ids = {entry['id'] for entry in reg['retired']['devices']}

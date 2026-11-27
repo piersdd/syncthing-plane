@@ -187,6 +187,55 @@ def test_device_add_refuses_bad_check_characters(tmp_path):
     refusal(reg, ADD, env, 'device-id-check-characters', 'tundra')
 
 
+def non_canonical(device_id, bit=1):
+    """The same ID with one bit set or cleared in its last data character, and the check character made valid again.
+
+    A device ID is 32 bytes. Its 52 data characters hold 260 bits, so the last one carries 4 unused bits.
+    Syncthing drops those bits and stores another string.
+    """
+    sys.path.insert(0, str(ROOT)) if str(ROOT) not in sys.path else None
+    import registry_model
+    raw = device_id.replace('-', '')
+    last = registry_model.ALPHABET[registry_model.ALPHABET.index(raw[54]) ^ bit]
+    group = raw[42:54] + last
+    raw = raw[:42] + group + registry_model.luhn32(group)
+    return '-'.join(raw[i:i + 7] for i in range(0, 56, 7))
+
+
+def test_non_canonical_helper_keeps_check_characters_valid():
+    raw = non_canonical(IDS['vista']).replace('-', '')
+    import registry_model
+    assert all(registry_model.luhn32(raw[i:i + 13]) == raw[i + 13] for i in range(0, 56, 14))
+    assert non_canonical(IDS['vista']) != IDS['vista']
+
+
+@pytest.mark.parametrize('bit', [1, 2, 4, 8])
+def test_each_unused_bit_makes_an_id_non_canonical(bit):
+    import registry_model
+    value = non_canonical(IDS['vista'], bit)
+    assert registry_model.device_id_ok(value)
+    assert not registry_model.device_id_canonical(value)
+
+
+def test_the_one_used_bit_of_the_last_data_character_keeps_an_id_canonical():
+    import registry_model
+    value = non_canonical(IDS['vista'], 16)
+    assert value != IDS['vista'] and registry_model.device_id_ok(value)
+    assert registry_model.device_id_canonical(value)
+    assert registry_model.device_id_canonical(IDS['vista'])
+
+
+def test_device_add_refuses_non_canonical_id(tmp_path):
+    reg, env = setup_registry(tmp_path, non_canonical(IDS['vista']))
+    refusal(reg, ADD, env, 'device-id-canonical', 'tundra')
+
+
+def test_refuses_stored_non_canonical_id(tmp_path):
+    reg, env = setup_registry(tmp_path)
+    data = json.loads(reg.read_text()); data['devices']['vista']['id'] = non_canonical(IDS['vista']); reg.write_text(canonical(data))
+    refusal(reg, CASES['folder-join'], env, 'device-id-canonical', 'vista')
+
+
 def test_refuses_stored_bad_id(tmp_path):
     reg, env = setup_registry(tmp_path)
     data = json.loads(reg.read_text()); data['devices']['vista']['id'] = IDS['vista'][:-1] + 'A'; reg.write_text(canonical(data))
