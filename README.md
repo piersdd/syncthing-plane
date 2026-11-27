@@ -452,7 +452,7 @@ Before you promote a `receiveonly` folder, stop local writers, rescan the folder
 
 ## Secrets
 
-The registry holds no secret. The one secret in this system is the Syncthing API key, and it stays on the node.
+The registry holds no secret. The one secret in this system is the Syncthing API key. For the two commands it stays on the node. The [exporter](#the-exporter) is the one exception.
 
 `syncthing-converge` has no flag and no environment variable for the key. It reads the key from the `<gui>` element of a Syncthing `config.xml`, together with the GUI address. It uses the first of these files:
 
@@ -491,7 +491,7 @@ The key in such a file must equal the key in the daemon's configuration. The too
 
 ## Deployment with Nix
 
-The flake has one package, `syncthing-plane`, with both commands. It is also `packages.<system>.default`. The systems are `aarch64-darwin`, `aarch64-linux` and `x86_64-linux`.
+The flake has one package, `syncthing-plane`, with both commands and the [exporter](#the-exporter). It is also `packages.<system>.default`. The systems are `aarch64-darwin`, `aarch64-linux` and `x86_64-linux`.
 
 Run a command from a checkout:
 
@@ -562,6 +562,53 @@ python3 -B tools/st_registry.py check "$work/base.json" registry.json
 
 Run it on every pull request. The check needs no secret and no network. A pull request that changes `tools/` also changes what the check runs, so review such a change as a tool upgrade.
 
+## The exporter
+
+[`exporter/syncthing_exporter.py`](exporter/syncthing_exporter.py) is a read-only Prometheus exporter for the Syncthing REST API. It is separate from the two commands: it reads no registry and it changes nothing. One exporter can read many nodes.
+
+Each scrape sends GET requests only, to four paths of each target: `/rest/system/status`, `/rest/system/connections`, `/rest/config/folders` and `/rest/db/status`. The exporter follows no redirect and uses no proxy. A target that fails gives `syncthing_plane_target_up 0`, and the scrape still answers for the other targets.
+
+The exporter needs the API key of each target, so it is the one part that holds a key away from its node. The configuration file holds the name of an environment variable for each target, not the key:
+
+```json
+{
+  "timeoutSeconds": 5,
+  "targets": [
+    {"name": "nas-a", "site": "site-a", "url": "http://nas-a.example.net:8384", "apiKeyEnv": "ST_KEY_NAS_A"}
+  ]
+}
+```
+
+```console
+$ ST_KEY_NAS_A="$(cat "$key_dir/nas-a.key")" python3 -B exporter/syncthing_exporter.py --config exporter.json
+```
+
+The exporter serves `/metrics` on `127.0.0.1:9174` by default, and it has no authentication. Keep it on loopback or on a private network.
+
+Three limits apply to a target:
+
+- With an `http://` URL, the API key travels in clear text. Use such a URL only on a network that you trust, for example a tailnet.
+- With an `https://` URL, the exporter verifies the certificate. The default self-signed certificate of Syncthing fails that check, and the exporter has no option to skip it.
+- The exporter on another host needs the GUI of the target on an address that is not loopback. `syncthing-converge` refuses to manage such a node. So a remote exporter can read only the nodes that you configure by hand, such as the NAS in the example. For a node that `syncthing-converge` manages, run the exporter on the node itself. The module docstring lists each metric and its labels. Each metric has the labels `target` and `site`.
+
+On NixOS, use the module of the flake. The API keys come from a dotenv file with one `NAME=key` line for each `apiKeyEnv`. Write that file with your secret manager, for example sops, to a path outside the Nix store. The module refuses a path in the store.
+
+```nix
+{
+  imports = [ syncthing-plane.nixosModules.exporter ];
+
+  services.syncthing-plane-exporter = {
+    enable = true;
+    environmentFile = "/run/secrets/syncthing-plane-exporter.env";
+    targets = [
+      { name = "nas-a"; site = "site-a"; url = "http://nas-a.example.net:8384"; apiKeyEnv = "ST_KEY_NAS_A"; }
+    ];
+  };
+}
+```
+
+[`dashboards/syncthing-plane.json`](dashboards/syncthing-plane.json) is a Grafana dashboard for these metrics. Import it and select your Prometheus data source.
+
 ## Development
 
 Run every check that the flake declares:
@@ -570,7 +617,7 @@ Run every check that the flake declares:
 $ nix flake check
 ```
 
-The flake has three checks. `tests` runs the whole suite with pytest. `package` starts both packaged commands. `scrub` runs the personal-data gate over every file.
+The flake has four checks. `tests` runs the whole suite with pytest. `package` starts the packaged commands. `scrub` runs the personal-data gate over every file. `module` evaluates the exporter module in a NixOS configuration.
 
 To run the suite without the flake, you need Python with pytest, and Syncthing on `PATH`:
 
