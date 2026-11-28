@@ -38,7 +38,7 @@ NODE_FOLDERS = [  # (folder id, path under the sync root, peers); warbler is sen
     ('shelf', 'shared/shelf', ('tank1', 'vertex', 'vista')),
 ]
 
-LOOPBACK_ADDRESS = re.compile(r'tcp://127\.0\.0\.1:[0-9]{1,5}')  # the only device address a test may write to a throwaway daemon
+LOOPBACK_ADDRESS = re.compile(r'tcp://127\.0\.0\.1:(?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3})')  # the only device address a test may write to a throwaway daemon: port 1 to 65535
 SAFE_OPTIONS = {'localAnnounceEnabled': False, 'globalAnnounceEnabled': False, 'relaysEnabled': False, 'natEnabled': False, 'listenAddresses': ['tcp://127.0.0.1:22000']}
 
 
@@ -440,6 +440,26 @@ def test_daemon_down_warns_and_exits_3(tmp_path):
     assert result.returncode == 3 and 'warning' in result.stderr and f'127.0.0.1:{port}' in result.stderr
     assert time.monotonic() - start < 10
 
+
+
+@pytest.mark.parametrize(('port', 'accepted'), [
+    ('0', False), ('65536', False), ('99999', False), ('08384', False),
+    ('1', True), ('8384', True), ('65535', True),
+])
+def test_loopback_guard_accepts_only_a_real_port(port, accepted):
+    address = 'tcp://127.0.0.1:' + port
+    assert bool(LOOPBACK_ADDRESS.fullmatch(address)) is accepted
+    assert loopback_list([address]) is accepted
+
+
+def test_plan_prints_both_addresses_of_a_two_address_device(tmp_path, running):
+    second = f'tcp://127.0.0.1:{free_port()}'
+    registry, reg = make_registry(tmp_path, running['my_id'], lambda r: r['devices']['vertex']['addresses'].append(second))
+    first = reg['devices']['vertex']['addresses'][0]
+    assert loopback_list(reg['devices']['vertex']['addresses']) and first != second
+    result = run_plan(plan_args(registry, (tmp_path / 'sync').resolve(), running), environment(tmp_path), running['key'])
+    assert result.returncode == 2, result.stderr
+    assert f'+device vertex {reg["devices"]["vertex"]["id"]} addresses {first},{second}' in result.stdout.splitlines()
 
 def test_non_loopback_address_is_refused(tmp_path):
     config = tmp_path / 'config.xml'
