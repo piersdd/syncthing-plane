@@ -429,6 +429,8 @@ Other faults exit 3. The main ones are:
 
 One removal needs care. A folder that the daemon has and the node's slice does not have is removed from the configuration when every member is a registry device. Syncthing can still propagate file changes and clean up versions after a configuration change.
 
+A promotion also needs a connected `sendreceive` peer that has sent its index for the folder. A peer whose copy of the folder has never held a file sends no index. A deleted file still counts, because the index keeps its delete record. So `plan` and `apply` refuse to promote a folder that has never held a file on any connected `sendreceive` peer. This is by design: add a file on a `sendreceive` peer, wait for this node to receive it, then re-run `apply`. The refusal names each connected `sendreceive` peer with its `remoteState` and `sequence`.
+
 Before you promote a `receiveonly` folder, stop local writers, rescan the folder in Syncthing and wait until it is idle. `apply` checks the indexed local changes twice, but it cannot see a file edit that the daemon has not scanned.
 
 ## Exit codes

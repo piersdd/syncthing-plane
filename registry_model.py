@@ -392,6 +392,15 @@ def path_key(path):
     return unicodedata.normalize('NFC', normalise_path(path)).casefold()
 
 
+def caseless_key(path):
+    """Canonical caseless form of a folder path (Unicode D145): NFD(casefold(NFD(x))). Never stored.
+
+    It also matches some pairs that path_key keeps apart, for example U+1E9B U+0323 and U+1E69.
+    Both keys use the Unicode data of the Python that runs them, so a newer Python can match more pairs.
+    """
+    return unicodedata.normalize('NFD', unicodedata.normalize('NFD', normalise_path(path)).casefold())
+
+
 def _check_names(reg):
     for kind, table, invariant in (('versioning', 'versioningPolicies', 'versioning-resolves'), ('ignores', 'ignoreSets', 'ignores-resolves')):
         rows = [('defaults', reg['defaults'])] + [(f'device {json.dumps(n)}', r) for n, r in sorted(reg['devices'].items())] + [(f'folder {json.dumps(f)}', r) for f, r in sorted(reg['folders'].items())]
@@ -463,16 +472,19 @@ def check(reg, declared=True):
         for f2, p2 in paths.items():
             if f1 != f2 and (folded[f2] == folded[f1] or folded[f2].startswith(folded[f1] + '/')):
                 raise RegistryError('path-not-nested', f'{f2} path {p2} is inside {f1} path {p1}')
-    # Second pass, after the case-only rules: paths equal or nested only once
-    # NFC is applied before the case fold (APFS treats them as one directory).
-    keys = {fid: path_key(path) for fid, path in paths.items()}
-    for f1, f2 in combinations(paths, 2):
-        if keys[f1] == keys[f2]:
-            raise RegistryError('path-case-collision', f'{f1} and {f2} paths differ only in Unicode normal form or case')
-    for f1, p1 in paths.items():
-        for f2, p2 in paths.items():
-            if f1 != f2 and keys[f2].startswith(keys[f1] + '/'):
-                raise RegistryError('path-not-nested', f'{f2} path {p2} is inside {f1} path {p1}')
+    # Second and third passes, after the case-only rules. The second finds
+    # paths equal or nested once NFC is applied before the case fold (APFS
+    # treats them as one directory). The third uses canonical caseless
+    # matching and adds the pairs that the NFC form keeps apart.
+    for key in (path_key, caseless_key):
+        keys = {fid: key(path) for fid, path in paths.items()}
+        for f1, f2 in combinations(paths, 2):
+            if keys[f1] == keys[f2]:
+                raise RegistryError('path-case-collision', f'{f1} and {f2} paths differ only in Unicode normal form or case')
+        for f1, p1 in paths.items():
+            for f2, p2 in paths.items():
+                if f1 != f2 and keys[f2].startswith(keys[f1] + '/'):
+                    raise RegistryError('path-not-nested', f'{f2} path {p2} is inside {f1} path {p1}')
 
     for fid in paths:
         row = reg['folders'][fid]

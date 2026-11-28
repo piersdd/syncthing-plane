@@ -650,6 +650,28 @@ def test_live_plan_requires_clean_receive_only_counts(tmp_path, field, value):
     assert 'folder shelf:' in result.stderr and field in result.stderr
 
 
+
+EMPTY_PEER_HINT = '; a peer whose copy of the folder has never held a file sends no index, so add a file on a sendreceive peer, wait for this node to receive it, then re-run apply'
+
+
+@pytest.mark.parametrize(('state', 'printed', 'hint'), [
+    ('valid', 'valid', EMPTY_PEER_HINT),
+    ('notSharing', 'notSharing', ''),
+    ('paused', 'paused', ''),
+    ('unknown', 'unknown', ''),
+    ('\x1b[31mred', 'unrecognised state', ''),
+    (None, 'unrecognised state', ''),  # None: the daemon reflects the API key as the state
+])
+def test_live_plan_refusal_names_each_connected_peer_state_without_its_index(tmp_path, state, printed, hint):
+    registry, reg = make_registry(tmp_path, NODE_ID)
+    answers = answers_with_shelf(tmp_path, type='receiveonly', paused=False)
+    answers['/rest/db/ignores'] = {'ignore': reg['ignoreSets']['base'], 'error': None}
+    answers['/rest/db/completion'] = lambda k: {'completion': 100, 'needBytes': 0, 'needDeletes': 0,
+                                                'remoteState': k if state is None else state, 'sequence': 0}
+    answers['/rest/system/connections'] = {'connections': {reg['devices']['vertex']['id']: {'connected': True}}}
+    result = run_listener_plan(tmp_path, answers, registry)
+    assert_one_refusal(result, f'folder shelf: no connected sendreceive peer has sent its index for the folder (vertex: {printed}, sequence 0); promotion to sendreceive refused{hint}')
+
 def test_reflected_key_in_my_id_is_not_printed(tmp_path):
     answers = valid_answers()
     answers['/rest/system/status'] = lambda k: {'myID': k}
@@ -2527,7 +2549,7 @@ def test_apply_promotion_refused_while_connected_peer_index_not_held(tmp_path, r
         assert peer_completion(a, 'shelf', b)['sequence'] == 0
         assert completion(a, 'shelf')['completion'] == 100
         result = run_apply(apply_args(registry, root, a, state), env, a['key'])
-        assert_one_refusal(result, 'folder shelf: no connected sendreceive peer has sent its index for the folder (vertex); promotion to sendreceive refused')
+        assert_one_refusal(result, 'folder shelf: no connected sendreceive peer has sent its index for the folder (vertex: notSharing, sequence 0); promotion to sendreceive refused')
         assert configured_folders(a)['shelf']['type'] == 'receiveonly'
         assert state_doc(state)['serial'] == 41
 

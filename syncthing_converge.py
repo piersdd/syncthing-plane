@@ -26,6 +26,7 @@ import registry_model as model
 
 
 CONTROL = model.CONTROL
+REMOTE_STATES = ('valid', 'notSharing', 'paused', 'unknown')  # the remoteState values a refusal may print; any other daemon text is not printed
 DEVICE_ID = re.compile(r'[A-Z2-7]{7}(?:-[A-Z2-7]{7}){7}')
 FLAGS = ('syncXattrs', 'sendXattrs', 'syncOwnership', 'sendOwnership', 'caseSensitiveFS')
 GO_INT64_MAX = model.GO_INT64_MAX
@@ -1133,6 +1134,7 @@ def guard_promotion(base, key, context, reg, node, fid, live):
             connected.append(name)
     if not connected:
         raise GuardRefusal(f'folder {fid}: no sendreceive peer is connected ({", ".join(peers)}); promotion to sendreceive refused')
+    held = []
     for name in connected:
         path = '/rest/db/completion?folder=' + qid + '&device=' + reg['devices'][name]['id']
         answer = daemon_json(base, key, context, path)
@@ -1141,8 +1143,13 @@ def guard_promotion(base, key, context, reg, node, fid, live):
             shape_error(path)
         if state == 'valid' and sequence > 0:
             break
+        held.append((name, state if state in REMOTE_STATES else 'unrecognised state', sequence))
     else:
-        raise GuardRefusal(f'folder {fid}: no connected sendreceive peer has sent its index for the folder ({", ".join(connected)}); promotion to sendreceive refused')
+        named = ', '.join(f'{name}: {state}, sequence {sequence}' for name, state, sequence in held)
+        message = f'folder {fid}: no connected sendreceive peer has sent its index for the folder ({named}); promotion to sendreceive refused'
+        if any(state == 'valid' for _, state, _ in held):
+            message += '; a peer whose copy of the folder has never held a file sends no index, so add a file on a sendreceive peer, wait for this node to receive it, then re-run apply'
+        raise GuardRefusal(message)
 
     if live['type'] == 'receiveonly':
         if live.get('paused') is not False:

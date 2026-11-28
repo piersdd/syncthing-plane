@@ -1729,6 +1729,61 @@ def test_nfc_child_inside_nfd_parent_is_refused(tmp_path, form):
     assert ' is inside cafe path ' in result.stderr
 
 
+# A pair that path_key keeps apart and canonical caseless matching (Unicode D145) joins:
+# long s with dot above and dot below, and s with dot below and dot above.
+CASELESS_LONG_S = 'shared/\u1e9b\u0323'
+CASELESS_S = 'shared/\u1e69'
+
+
+
+def test_caseless_key_normalises_before_the_case_fold():
+    import unicodedata
+    import registry_model
+    # U+1F80 folds to U+1F00 U+03B9. Only an NFD before the fold moves the U+0308 ahead of the U+03B9.
+    first, second = 'shared/\u1f80\u0308', 'shared/\u1f00\u0308\u03b9'
+    assert unicodedata.normalize('NFD', first.casefold()) != unicodedata.normalize('NFD', second.casefold())
+    assert registry_model.caseless_key(first) == registry_model.caseless_key(second)
+
+def test_caseless_pair_is_apart_under_path_key_and_one_under_caseless_key():
+    sys.path.insert(0, str(ROOT)) if str(ROOT) not in sys.path else None
+    import registry_model
+    assert registry_model.normalise_path(CASELESS_LONG_S).casefold() != registry_model.normalise_path(CASELESS_S).casefold()
+    assert registry_model.path_key(CASELESS_LONG_S) != registry_model.path_key(CASELESS_S)
+    assert registry_model.caseless_key(CASELESS_LONG_S) == registry_model.caseless_key(CASELESS_S)
+
+
+@pytest.mark.parametrize('form', ['check', 'folder-add'])
+def test_folder_paths_equal_in_canonical_caseless_form_are_refused(tmp_path, form):
+    if form == 'check':
+        head = two_folder_head(tmp_path, [('long-s', CASELESS_LONG_S), ('s-dots', CASELESS_S)])
+        result = cli(['check', BASE, head, '--manual'])
+        assert_refused(result, 'path-case-collision')
+    else:
+        reg, env = setup_registry(tmp_path)
+        assert run(reg, ['folder', 'add', 'long-s', '--path', CASELESS_LONG_S, '--member', '@macs=sendreceive'], env).returncode == 0
+        result = refusal(reg, ['folder', 'add', 's-dots', '--path', CASELESS_S, '--member', '@macs=sendreceive'],
+                         env, '[invariant: path-case-collision]')
+    assert result.stderr.splitlines() == [
+        'st-registry: refused: long-s and s-dots paths differ only in Unicode normal form or case'
+        ' [invariant: path-case-collision]']
+
+
+@pytest.mark.parametrize('form', ['check', 'folder-add'])
+def test_caseless_child_inside_caseless_parent_is_refused(tmp_path, form):
+    if form == 'check':
+        head = two_folder_head(tmp_path, [('s-dots', CASELESS_S), ('long-s-sub', CASELESS_LONG_S + '/sub')])
+        result = cli(['check', BASE, head, '--manual'])
+        assert_refused(result, 'path-not-nested')
+    else:
+        reg, env = setup_registry(tmp_path)
+        assert run(reg, ['folder', 'add', 's-dots', '--path', CASELESS_S, '--member', '@macs=sendreceive'], env).returncode == 0
+        result = refusal(reg, ['folder', 'add', 'long-s-sub', '--path', CASELESS_LONG_S + '/sub', '--member', '@macs=sendreceive'],
+                         env, '[invariant: path-not-nested]')
+    assert len(result.stderr.splitlines()) == 1
+    assert result.stderr.startswith('st-registry: refused: long-s-sub path ')
+    assert ' is inside s-dots path ' in result.stderr
+
+
 def test_single_nfd_path_is_accepted_and_its_bytes_are_kept(tmp_path):
     reg, env = setup_registry(tmp_path)
     result = run(reg, ['folder', 'add', 'cafe', '--path', NFD_CAFE, '--member', '@macs=sendreceive'], env)
