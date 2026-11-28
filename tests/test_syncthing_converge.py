@@ -907,10 +907,12 @@ def state_doc(state):
     return json.loads((state / 'state.json').read_text())
 
 
-def write_state_doc(state, serial, paused=(), markers=()):
+def write_state_doc(state, serial, paused=(), markers=(), owned=None):
+    doc = {'schema': 1, 'node': 'warbler', 'serial': serial, 'pausedDevices': list(paused), 'memberMarkers': list(markers)}
+    if owned is not None:
+        doc.update(schema=2, ownedPauses=list(owned))
     state.mkdir(mode=0o700)
-    (state / 'state.json').write_text(canonical({'schema': 1, 'node': 'warbler', 'serial': serial,
-                                                 'pausedDevices': list(paused), 'memberMarkers': list(markers)}))
+    (state / 'state.json').write_text(canonical(doc))
 
 
 def wait_until(fn, timeout):
@@ -2273,6 +2275,105 @@ def test_apply_device_record_is_dropped_by_a_failed_run(tmp_path, running):
     assert f'pending: device vertex {device_id} paused at serial 43; removed at a serial above 43' in result.stdout.splitlines()
     assert device_id in configured_devices(running)
     assert state_doc(state)['pausedDevices'] == [{'id': device_id, 'serial': 43}]
+
+
+def test_apply_pauses_again_and_holds_a_device_unpaused_by_hand_after_step_1(tmp_path, running):
+    # D.2 row 6: a device outside the slice, a record at the current serial, and live paused not true.
+    # The hand unpause comes after step 1, not during step 2 as in test_due_device_delete_rechecks_peer_and_memberships.
+    registry, reg = make_apply_registry(tmp_path, running['my_id'])
+    root = (tmp_path / 'sync').resolve()
+    state = tmp_path / 'state'
+    converge_by_hand(running, reg, root)
+    device_id = reg['devices']['vertex']['id']
+    retire_device(reg, 'vertex', 42)
+    registry.write_text(canonical(reg))
+    args = apply_args(registry, root, running, state)
+    env = environment(tmp_path)
+    result = run_apply(args, env, running['key'])
+    assert result.returncode == 0, result.stdout + result.stderr
+    held = {'schema': 2, 'ownedPauses': [device_id], 'node': 'warbler', 'serial': 42,
+            'pausedDevices': [{'id': device_id, 'serial': 42}], 'memberMarkers': []}
+    assert state_doc(state) == held
+    request(running, '/rest/config/devices/' + device_id, 'PATCH', {'paused': False})
+    folders = configured_folders(running)
+    result = run_apply(args, env, running['key'])
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.stdout.splitlines() == [
+        'apply: node warbler  serial 42',
+        '~device vertex paused: false -> true',
+        f'pending: device vertex {device_id} paused at serial 42; removed at a serial above 42',
+        'writes: 1 changes, 0 removals, 1 pending',
+        'read-back: clean',
+    ]
+    assert configured_devices(running)[device_id]['paused'] is True
+    assert configured_folders(running) == folders
+    assert state_doc(state) == held
+
+
+EARLY_DROP_FAILURE = ['syncthing-converge: error: read-back differs from the registry slice: ~option noSuchOption: <absent> -> true']
+
+
+@pytest.mark.parametrize('case', ['folder-not-live', 'folder-outside-slice', 'device-outside-slice', 'node-itself', 'member-gone'])
+def test_early_step_drops_a_member_marker_that_holds_nothing_even_when_the_run_fails(tmp_path, running, case):
+    # D.1, one marker drop condition per case. The early drop write keeps serial 41; the read-back then exits 5.
+    registry, reg = make_apply_registry(tmp_path, running['my_id'], lambda r: r['options'].update(noSuchOption=True))
+    root = (tmp_path / 'sync').resolve()
+    state = tmp_path / 'state'
+    converge_by_hand(running, reg, root)
+    vista = reg['devices']['vista']['id']
+    leave_folder(reg, 'shelf', 'vista', 42)  # vista stays outside shelf, as when the marker of 41 was written
+    member = running['my_id'] if case == 'node-itself' else vista
+    write_state_doc(state, 41, markers=[{'folder': 'shelf', 'id': member, 'serial': 41}])
+    if case == 'folder-not-live':
+        request(running, '/rest/config/folders/shelf', 'DELETE')
+        (root / 'shared/shelf/.stfolder').mkdir(exist_ok=True)  # the kept directory is adopted again, not refused
+    elif case == 'folder-outside-slice':
+        del reg['folders']['shelf']['members']['warbler']
+    elif case == 'device-outside-slice':
+        retire_device(reg, 'vista', 42)
+    elif case == 'member-gone':
+        members = configured_folders(running)['shelf']['devices']
+        edit_folder(running, 'shelf', devices=[m for m in members if m['deviceID'] != vista])
+    registry.write_text(canonical(reg))
+    args = apply_args(registry, root, running, state)
+    env, key = environment(tmp_path), running['key']
+    if case == 'folder-outside-slice':
+        args += ['--allow-removals', reviewed_removal_digest(args, env, key)]
+    result = run_apply(args, env, key)
+    assert result.returncode == 5, result.stdout + result.stderr
+    assert result.stderr.splitlines() == EARLY_DROP_FAILURE
+    assert state_doc(state) == {'schema': 2, 'ownedPauses': [], 'node': 'warbler', 'serial': 41, 'pausedDevices': [], 'memberMarkers': []}
+
+
+@pytest.mark.parametrize('case', ['device-gone', 'unknown-to-registry', 'unpaused-by-hand'])
+def test_early_step_drops_a_device_record_or_pause_ownership_that_holds_nothing_even_when_the_run_fails(tmp_path, running, case):
+    # D.1 device rows and pause ownership. The seeded state is what an apply at 41 writes when it pauses the device.
+    registry, reg = make_apply_registry(tmp_path, running['my_id'], lambda r: r['options'].update(noSuchOption=True))
+    root = (tmp_path / 'sync').resolve()
+    state = tmp_path / 'state'
+    converge_by_hand(running, reg, root)
+    if case == 'unknown-to-registry':
+        device_id = IDS['pad-01']  # retired at 41; the registry of 42 no longer lists it
+        add_hand_added_device(running, device_id)
+        reg['serial'] = 42
+    else:
+        device_id = reg['devices']['vertex']['id']
+        retire_device(reg, 'vertex', 42)
+    endpoint = '/rest/config/devices/' + device_id
+    write_state_doc(state, 41, paused=[{'id': device_id, 'serial': 41}], owned=[device_id])
+    if case == 'device-gone':
+        request(running, endpoint, 'DELETE')
+    elif case == 'unknown-to-registry':
+        request(running, endpoint, 'PATCH', {'paused': True})
+    else:
+        assert configured_devices(running)[device_id]['paused'] is False
+    registry.write_text(canonical(reg))
+    result = run_apply(apply_args(registry, root, running, state), environment(tmp_path), running['key'])
+    assert result.returncode == 5, result.stdout + result.stderr
+    assert result.stderr.splitlines() == EARLY_DROP_FAILURE
+    # A record survives for any live device outside the slice; pause ownership also needs a registry label and a live pause.
+    kept = [] if case == 'device-gone' else [{'id': device_id, 'serial': 41}]
+    assert state_doc(state) == {'schema': 2, 'ownedPauses': [], 'node': 'warbler', 'serial': 41, 'pausedDevices': kept, 'memberMarkers': []}
 
 
 @pytest.mark.parametrize('legacy_marker', [False, True])
