@@ -653,6 +653,28 @@ $ python3 -B ci/scrub_gate.py
 
 A pattern cannot know a real host name or folder name. It does not see an encoded value, a value split over two lines, a public address, a hardware address, an API key or a short device ID. Read your own change for those. When you paste command output, check it first: Syncthing names a new device after its host.
 
+### Merging
+
+A mirror publishes `main` to a public repository, so every commit message on `main` is public. No check reads a commit message: the gate reads the tree only, and a squash message is written at merge time.
+
+Every change reaches `main` through a pull request. Do not push to `main` directly.
+
+Every merge to `main` follows two rules:
+
+1. Squash-merge with the title as the whole message. Add no body and no trailer. Then no branch commit message reaches `main`.
+   - In the web merge form, clear the message box. The form fills it with a `Reviewed-on:` line that names the forge, with `Reviewed-by:` lines, and with the branch commit messages.
+   - Through the API, send an empty message field.
+2. Before the merge, run the gate over the title as it will land on `main`. The web form adds ` (#N)` to the pull-request title. Set `title` to that text:
+
+```console
+$ work="$(mktemp -d)"
+$ printf '%s\n' "${title:?}" > "$work/title.txt"
+$ python3 -B ci/scrub_gate.py "$work/title.txt"
+$ rm -r "$work"
+```
+
+Do not merge while the gate exits 1 or 2. Change the title, then run the gate again. Then read the title for the values that a pattern cannot see.
+
 ## Licence
 
 Apache License 2.0. See [`LICENSE`](LICENSE).
