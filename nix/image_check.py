@@ -12,13 +12,16 @@ fails when:
 
 - the config is not the declared config: a key differs, is missing, or is
   extra;
-- the user is root, the entrypoint does not run Python with -I, the
-  environment sets PATH, or the environment names no CA bundle
-  (SSL_CERT_FILE);
-- a layer holds a file outside the store, other than the directories /,
+- the config breaks a rule:
+  - the user is root;
+  - the entrypoint does not run Python with -I;
+  - the environment sets PATH;
+  - the environment names no CA bundle in SSL_CERT_FILE;
+- a layer holds a member outside the store, other than the directories /,
   /nix and /nix/store;
 - a bin or sbin directory in a layer holds a shell;
 - a layer holds a part of a dropped store path, or a link into one;
+- a link points out of the store paths in the layers;
 - the store paths in the layers are not the closure less the dropped paths;
 - the interpreter, the script or the CA bundle that the config names is not
   in a layer.
@@ -41,7 +44,11 @@ class CheckError(Exception):
 
 
 def read_image(path):
-    """The image config, the layer count, and (name, link target or None, is a directory) for each member of each layer."""
+    """The image config, the layer count, and (name, link target or None, is a directory) for each member of each layer.
+
+    Names and link targets are absolute and normalised. A relative symbolic
+    link is resolved from the directory of its member.
+    """
     members = []
     with tarfile.open(path, 'r:*') as archive:
         manifest = json.load(archive.extractfile('manifest.json'))
@@ -52,15 +59,20 @@ def read_image(path):
         for layer in layers:
             with tarfile.open(fileobj=archive.extractfile(layer), mode='r:*') as inner:
                 for member in inner.getmembers():
-                    link = member.linkname if (member.issym() or member.islnk()) else None
-                    members.append((posixpath.normpath('/' + member.name.lstrip('/')), link, member.isdir()))
+                    name = posixpath.normpath('/' + member.name.lstrip('/'))
+                    link = None
+                    if member.issym():
+                        link = posixpath.normpath(posixpath.join(posixpath.dirname(name), member.linkname))
+                    elif member.islnk():
+                        link = posixpath.normpath('/' + member.linkname.lstrip('/'))
+                    members.append((name, link, member.isdir()))
     return image_config, len(layers), members
 
 
 def check_config(actual, declared):
     """The container config of the image against the declared config. Returns the CA bundle path."""
     for key in sorted(set(declared) | set(actual)):
-        if actual.get(key) != declared.get(key):
+        if key not in actual or key not in declared or actual[key] != declared[key]:
             raise CheckError(f'the config field {key} is not the declared value')
     if str(actual.get('User', '')).split(':')[0] in ('', '0', 'root'):
         raise CheckError('the user is root')
@@ -87,17 +99,19 @@ def store_path_of(name):
 
 
 def check_layers(members, closure, dropped, needed):
+    present = {store_path_of(name) for name, _, _ in members} - {None}
     for name, link, is_dir in members:
         if not name.startswith(STORE) and not (name in ROOTS and is_dir):
-            raise CheckError('a layer holds a file outside the store')
+            raise CheckError('a layer holds a member outside the store')
         if posixpath.basename(name) in SHELLS and posixpath.basename(posixpath.dirname(name)) in ('bin', 'sbin'):
             raise CheckError('a bin or sbin directory holds a shell')
         for path in dropped:
             if under(name, path):
                 raise CheckError('a layer holds a part of a dropped store path')
-            if link is not None and path in link:
+            if link is not None and under(link, path):
                 raise CheckError('a layer holds a link into a dropped store path')
-    present = {store_path_of(name) for name, _, _ in members} - {None}
+        if link is not None and store_path_of(link) not in present:
+            raise CheckError('a link points out of the store paths in the layers')
     if present != set(closure) - set(dropped):
         raise CheckError(f'the layers hold {len(present)} store paths, not the {len(set(closure) - set(dropped))} of the closure less the dropped paths')
     names = {name for name, _, _ in members}

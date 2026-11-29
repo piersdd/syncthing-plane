@@ -80,8 +80,8 @@
       # Python names a store bash for `subprocess` with `shell=True`. Some
       # scripts in its closure name that bash in their shebangs. The
       # exporter runs neither, so the image leaves that bash out.
-      # dockerTools adds no store path itself (`includeStorePaths = false`):
-      # the one layer holds a copy of the closure, less the dropped paths.
+      # dockerTools adds no store path itself (`includeStorePaths = false`).
+      # The one layer holds a copy of the closure, less the dropped paths.
       # The layering pipeline of dockerTools can also drop a path, but it
       # needs python-igraph, and at this nixpkgs pin the binary cache does
       # not hold python-igraph for aarch64-linux.

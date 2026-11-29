@@ -38,14 +38,14 @@ def write_image(path, config, files, links=(), dirs=()):
     layer = io.BytesIO()
     with tarfile.open(fileobj=layer, mode='w') as inner:
         for name in dirs:
-            info = tarfile.TarInfo('.' + name)
+            info = tarfile.TarInfo('.' if name == '/' else '.' + name)  # dockerTools names the root "."
             info.type = tarfile.DIRTYPE
             inner.addfile(info)
         for name in files:
             inner.addfile(tarfile.TarInfo('.' + name))
-        for name, target in links:
+        for name, target, kind in links:
             info = tarfile.TarInfo('.' + name)
-            info.type, info.linkname = tarfile.SYMTYPE, target
+            info.type, info.linkname = kind, target
             inner.addfile(info)
     parts = [('manifest.json', json.dumps([{'Config': 'config.json', 'Layers': ['layer/layer.tar']}]).encode()),
              ('config.json', json.dumps({'config': config}).encode()),
@@ -82,6 +82,7 @@ def test_the_directories_above_the_store_are_allowed(tmp_path, capsys):
     ({'Env': [f'SSL_CERT_FILE={BUNDLE}', 'PATH=/bin']}, 'the config field Env is not the declared value'),
     ({'Healthcheck': {'Test': ['CMD-SHELL', 'true']}}, 'the config field Healthcheck is not the declared value'),
     ({'WorkingDir': '/tmp'}, 'the config field WorkingDir is not the declared value'),
+    ({'Volumes': None}, 'the config field Volumes is not the declared value'),
 ])
 def test_a_config_that_is_not_the_declared_config_fails(tmp_path, capsys, change, message):
     code, out = run(tmp_path, capsys, config={**DECLARED, **change})
@@ -110,10 +111,11 @@ def test_a_declared_config_that_breaks_a_rule_fails(tmp_path, capsys, change, me
 
 
 @pytest.mark.parametrize('extra, message', [
-    (['/bin/sh'], 'a layer holds a file outside the store'),
-    (['/usr/libexec/bash'], 'a layer holds a file outside the store'),
-    (['/usr/lib/libextra.so'], 'a layer holds a file outside the store'),
-    (['/nix'], 'a layer holds a file outside the store'),  # a file, not the directory
+    (['/bin/sh'], 'a layer holds a member outside the store'),
+    (['/usr/libexec/bash'], 'a layer holds a member outside the store'),
+    (['/usr/lib/libextra.so'], 'a layer holds a member outside the store'),
+    (['/nix'], 'a layer holds a member outside the store'),  # a regular file, not a directory
+    ([f'{PYTHON}/../../../etc/x'], 'a layer holds a member outside the store'),
     ([f'{PYTHON}/bin/bash'], 'a bin or sbin directory holds a shell'),
     ([f'{BASH}/share/doc'], 'a layer holds a part of a dropped store path'),
     (['/nix/store/eeee-extra/lib/libextra.so'], 'the layers hold 4 store paths, not the 3 of the closure less the dropped paths'),
@@ -123,9 +125,28 @@ def test_a_layer_that_holds_more_than_the_closure_less_bash_fails(tmp_path, caps
     assert (code, out) == (1, f'image check: FAIL: {message}\n')
 
 
-def test_a_link_into_a_dropped_path_fails(tmp_path, capsys):
-    code, out = run(tmp_path, capsys, links=[(f'{PYTHON}/bin/sh-link', f'{BASH}/bin/sh')])
+def test_links_within_the_store_paths_of_the_image_pass(tmp_path, capsys):
+    links = [(f'{PYTHON}/bin/python', 'python3', tarfile.SYMTYPE),
+             (f'{PYTHON}/share/exporter.py', SCRIPT, tarfile.SYMTYPE),
+             (f'{PYTHON}/bin/python3-copy', FILES[0][1:], tarfile.LNKTYPE)]
+    assert run(tmp_path, capsys, links=links) == (0, 'image check: OK: 1 layers, 6 members, 3 store paths\n')
+
+
+@pytest.mark.parametrize('target', [f'{BASH}/bin/sh', '../../dddd-bash/bin/bash'])
+def test_a_link_into_a_dropped_path_fails(tmp_path, capsys, target):
+    code, out = run(tmp_path, capsys, links=[(f'{PYTHON}/bin/sh-link', target, tarfile.SYMTYPE)])
     assert (code, out) == (1, 'image check: FAIL: a layer holds a link into a dropped store path\n')
+
+
+@pytest.mark.parametrize('name, target, kind', [
+    (f'{PYTHON}/lib', '/etc', tarfile.SYMTYPE),
+    (f'{PYTHON}/lib', '../../../etc', tarfile.SYMTYPE),
+    (f'{PYTHON}/lib/other', '/nix/store/ffff-other/lib', tarfile.SYMTYPE),
+    (f'{PYTHON}/lib/passwd', 'etc/passwd', tarfile.LNKTYPE),
+])
+def test_a_link_out_of_the_store_paths_of_the_image_fails(tmp_path, capsys, name, target, kind):
+    code, out = run(tmp_path, capsys, links=[(name, target, kind)])
+    assert (code, out) == (1, 'image check: FAIL: a link points out of the store paths in the layers\n')
 
 
 def test_a_layer_that_lacks_a_store_path_of_the_closure_fails(tmp_path, capsys):
