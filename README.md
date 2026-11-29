@@ -618,6 +618,26 @@ On NixOS, use the module of the flake. The API keys come from a dotenv file with
 }
 ```
 
+On Linux, the flake also builds the exporter as a container image, for `x86_64-linux` and `aarch64-linux`. The image holds the interpreter, the CA bundle of nixpkgs and the exporter script. It holds no shell, and its config sets no `PATH`. It runs as user and group 65534. Build it on a Linux system, or with a Linux builder, and load it:
+
+```console
+$ nix build .#packages.x86_64-linux.exporter-image
+$ docker load < result
+```
+
+The image runs the exporter with `--config /etc/syncthing-plane/exporter.json`. Mount your configuration file at that path. The user of the container must be able to read the file. A `caFile` names a path in the container, so mount each CA file too. In the image, the system CAs are the CA bundle of nixpkgs. Give the keys as environment variables, for example with `--env-file`. The exporter binds to loopback by default. So a container with its own network needs `--listen-address 0.0.0.0`. Arguments replace the default arguments, so they must name the configuration file again:
+
+```console
+$ docker run --rm --env-file exporter.env \
+    -v "$PWD/exporter.json:/etc/syncthing-plane/exporter.json:ro" \
+    -p 127.0.0.1:9174:9174 syncthing-plane-exporter:latest \
+    --config /etc/syncthing-plane/exporter.json --listen-address 0.0.0.0
+```
+
+In rootful Docker or rootful Podman without user namespaces, user 65534 is also the user `nobody` of the host. A host process that runs as `nobody` may be able to read the keys in the environment of the exporter. It may also be able to send the exporter a signal. So give the container a user ID that no other process uses, for example with `--user`, or use rootless Podman.
+
+This repository publishes no image to a registry.
+
 [`dashboards/syncthing-plane.json`](dashboards/syncthing-plane.json) is a Grafana dashboard for these metrics. Import it and select your Prometheus data source.
 
 ## The read API
