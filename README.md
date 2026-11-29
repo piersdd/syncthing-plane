@@ -571,7 +571,7 @@ Run it on every pull request. The check needs no secret and no network. A pull r
 
 [`exporter/syncthing_exporter.py`](exporter/syncthing_exporter.py) is a read-only Prometheus exporter for the Syncthing REST API. It is separate from the two commands: it reads no registry and it changes nothing. One exporter can read many nodes.
 
-Each scrape sends GET requests only, to four paths of each target: `/rest/system/status`, `/rest/system/connections`, `/rest/config/folders` and `/rest/db/status`. The exporter follows no redirect and uses no proxy. A target that fails gives `syncthing_plane_target_up 0`, and the scrape still answers for the other targets.
+Each scrape sends GET requests only, to four paths of each target: `/rest/system/status`, `/rest/system/connections`, `/rest/config/folders` and `/rest/db/status`. The exporter follows no redirect, and it uses no proxy from the environment or the system settings. A target that fails gives `syncthing_plane_target_up 0`, and the scrape still answers for the other targets.
 
 The exporter needs the API key of each target, so it is the one part that holds a key away from its node. The configuration file holds the name of an environment variable for each target, not the key:
 
@@ -590,11 +590,15 @@ $ ST_KEY_NAS_A="$(cat "$key_dir/nas-a.key")" python3 -B exporter/syncthing_expor
 
 The exporter serves `/metrics` on `127.0.0.1:9174` by default, and it has no authentication. Keep it on loopback or on a private network.
 
-Three limits apply to a target:
+Five limits apply to a target:
 
 - With an `http://` URL, the API key travels in clear text. Use such a URL only on a network that you trust, for example a tailnet.
 - With an `https://` URL, the exporter verifies the certificate. The default self-signed certificate of Syncthing fails that check, and the exporter has no option to skip it.
-- The exporter on another host needs the GUI of the target on an address that is not loopback. `syncthing-converge` refuses to manage such a node. So a remote exporter can read only the nodes that you configure by hand, such as the NAS in the example. For a node that `syncthing-converge` manages, run the exporter on the node itself. The module docstring lists each metric and its labels. Each metric has the labels `target` and `site`.
+- `syncthing-converge` manages a node only when its GUI address is loopback. An exporter on another host can read such a node only through a reverse proxy on that node, for example `tailscale serve`. The proxy serves the whole GUI, not only the REST API, to every client that its network admits. `syncthing-converge` changes no GUI setting. No test in this repository reads a node through such a proxy.
+- A loopback GUI refuses a request whose `Host` header is not loopback. A proxy that sets `Host` to the loopback address passes that check. A proxy that passes the client's `Host` header, as `tailscale serve` does, needs the GUI option `insecureSkipHostcheck`. That option turns off the Syncthing defence against DNS rebinding: a web page in a browser on the node can then reach the GUI on loopback, without the proxy. So with the option on, set a GUI user and password.
+- Without such a proxy, a remote exporter can read only the nodes that you configure by hand, such as the NAS in the example. For a node that `syncthing-converge` manages, the other choice is to run the exporter on the node itself.
+
+The module docstring lists each metric and its labels. Each metric has the labels `target` and `site`.
 
 On NixOS, use the module of the flake. The API keys come from a dotenv file with one `NAME=key` line for each `apiKeyEnv`. Write that file with your secret manager, for example sops, to a path outside the Nix store. The module refuses a path in the store.
 
