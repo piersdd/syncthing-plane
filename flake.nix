@@ -74,6 +74,49 @@
             chmod +x "$out/bin/${name}"
           '') commands)}
         '';
+
+      # The exporter as a container image, for each Linux system. It holds
+      # the interpreter, the CA bundle and the exporter script: no shell and
+      # no PATH. Python's `subprocess` names a store bash for `shell=True`, so
+      # that bash is in the closure of the interpreter. The exporter starts no
+      # subprocess, so the image leaves that bash out. dockerTools adds no
+      # store path itself (`includeStorePaths = false`): the one layer holds a
+      # copy of the closure, less the dropped paths. The layering pipeline of
+      # dockerTools could drop a path too, but it needs python-igraph, which
+      # the binary cache does not hold for every Linux system. The `image`
+      # check reads what the image holds.
+      imageDropped = pkgs: [ "${pkgs.bashNonInteractive}" ];
+      imageEntrypoint = pkgs: [ "${pkgs.python3}/bin/python3" "-I" "-B" "${exporterScript}" ];
+      imageCaBundle = pkgs: "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+      mkExporterImage = pkgs:
+        let
+          closure = pkgs.writeClosure [ pkgs.python3 exporterScript pkgs.cacert ];
+          dropped = pkgs.writeText "syncthing-plane-exporter-dropped" (nixpkgs.lib.concatLines (imageDropped pkgs));
+        in
+        pkgs.dockerTools.buildLayeredImage {
+          name = "syncthing-plane-exporter";
+          tag = "latest";
+          includeStorePaths = false;
+          extraCommands = ''
+            mkdir -p nix/store
+            grep -v -x -F -f ${dropped} ${closure} | while read -r path; do
+              cp -a "$path" nix/store/
+            done
+          '';
+          config = {
+            Entrypoint = imageEntrypoint pkgs;
+            Cmd = [ "--config" "/etc/syncthing-plane/exporter.json" ];
+            User = "65534:65534";
+            Env = [ "SSL_CERT_FILE=${imageCaBundle pkgs}" ];
+            ExposedPorts."9174/tcp" = { };
+            Labels = {
+              "org.opencontainers.image.title" = "syncthing-plane-exporter";
+              "org.opencontainers.image.description" = "Read-only Prometheus exporter for the Syncthing REST API";
+              "org.opencontainers.image.licenses" = "Apache-2.0";
+            };
+          };
+        };
+      linux = pkgs: pkgs.stdenv.hostPlatform.isLinux;
     in
     {
       # The exporter as a systemd unit. The module takes the script from this
@@ -86,6 +129,8 @@
       packages = forAllSystems (pkgs: rec {
         syncthing-plane = mkTool pkgs;
         default = syncthing-plane;
+      } // nixpkgs.lib.optionalAttrs (linux pkgs) {
+        exporter-image = mkExporterImage pkgs;
       });
 
       apps = forAllSystems (pkgs:
@@ -173,6 +218,19 @@
           # The read API wrapper names a git that runs.
           git="$(sed -n 's/^export SYNCTHING_PLANE_GIT=//p' "$(command -v syncthing-plane-api)")"
           "$git" --version > /dev/null
+          touch "$out"
+        '';
+      } // nixpkgs.lib.optionalAttrs (linux pkgs) {
+        # The image config, and no shell or dropped path in any layer.
+        image = pkgs.runCommand "syncthing-plane-image"
+          {
+            nativeBuildInputs = [ pkgs.python3 ];
+          } ''
+          python3 -I -B ${./nix/image_check.py} ${self.packages.${pkgs.stdenv.hostPlatform.system}.exporter-image} \
+            --python ${builtins.elemAt (imageEntrypoint pkgs) 0} \
+            --script ${exporterScript} \
+            --cacert ${imageCaBundle pkgs} \
+            ${nixpkgs.lib.concatMapStringsSep " " (path: "--removed ${path}") (imageDropped pkgs)}
           touch "$out"
         '';
       });

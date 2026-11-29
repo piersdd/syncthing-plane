@@ -616,6 +616,24 @@ On NixOS, use the module of the flake. The API keys come from a dotenv file with
 }
 ```
 
+On Linux, the flake also builds the exporter as a container image, for `x86_64-linux` and `aarch64-linux`. The image holds the interpreter, the CA bundle of nixpkgs and the exporter script. It has no shell and no `PATH`, and it runs as user and group 65534. Build it on a Linux system, or with a Linux builder, and load it:
+
+```console
+$ nix build .#packages.x86_64-linux.exporter-image
+$ docker load < result
+```
+
+The image runs the exporter with `--config /etc/syncthing-plane/exporter.json`. Mount your configuration file at that path, and give the keys as environment variables, for example with `--env-file`. The exporter binds to loopback by default. So a container with its own network needs `--listen-address 0.0.0.0`, and then the arguments must name the configuration file again:
+
+```console
+$ docker run --rm --env-file exporter.env \
+    -v "$PWD/exporter.json:/etc/syncthing-plane/exporter.json:ro" \
+    -p 127.0.0.1:9174:9174 syncthing-plane-exporter:latest \
+    --config /etc/syncthing-plane/exporter.json --listen-address 0.0.0.0
+```
+
+This repository publishes no image to a registry.
+
 [`dashboards/syncthing-plane.json`](dashboards/syncthing-plane.json) is a Grafana dashboard for these metrics. Import it and select your Prometheus data source.
 
 ## The read API
