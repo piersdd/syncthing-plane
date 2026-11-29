@@ -625,7 +625,7 @@ $ nix build .#packages.x86_64-linux.exporter-image
 $ docker load < result
 ```
 
-The image runs the exporter with `--config /etc/syncthing-plane/exporter.json`. Mount your configuration file at that path. The user of the container must be able to read the file. Give the keys as environment variables, for example with `--env-file`. The exporter binds to loopback by default. So a container with its own network needs `--listen-address 0.0.0.0`. Arguments replace the default arguments, so they must name the configuration file again:
+The image runs the exporter with `--config /etc/syncthing-plane/exporter.json`. Mount your configuration file at that path. The user of the container must be able to read the file. A `caFile` names a path in the container, so mount each CA file too. In the image, the system CAs are the CA bundle of nixpkgs. Give the keys as environment variables, for example with `--env-file`. The exporter binds to loopback by default. So a container with its own network needs `--listen-address 0.0.0.0`. Arguments replace the default arguments, so they must name the configuration file again:
 
 ```console
 $ docker run --rm --env-file exporter.env \
