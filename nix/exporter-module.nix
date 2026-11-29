@@ -35,6 +35,21 @@ let
         example = "ST_KEY_NAS_A";
         description = "Name of the environment variable that holds the API key of the target. Not the key.";
       };
+      caFile = lib.mkOption {
+        type = lib.types.nullOr lib.types.path;
+        default = null;
+        example = "/etc/syncthing-plane/nas-b-gui.pem";
+        description = ''
+          PEM file of the certificates that the exporter trusts for this
+          target, in place of the system CAs. Only for an `https://` URL.
+          The exporter still checks the host name, so the URL must use a
+          name that the certificate holds. A certificate is public, so a
+          path in the Nix store is fine. The unit runs as a dynamic user
+          with `ProtectHome` and `PrivateTmp`, so use a file that every user
+          can read, outside /home, /root and /tmp. Restart the unit after the
+          file changes.
+        '';
+      };
     };
   };
 
@@ -94,6 +109,10 @@ in
       {
         assertion = lib.allUnique (map (target: target.name) cfg.targets);
         message = "services.syncthing-plane-exporter.targets: each target needs a different name.";
+      }
+      {
+        assertion = lib.all (target: target.caFile == null || lib.hasPrefix "https://" (lib.toLower target.url)) cfg.targets;
+        message = "services.syncthing-plane-exporter.targets: caFile needs an https:// URL.";
       }
       {
         # A path in the store is world-readable. An interpolated Nix path

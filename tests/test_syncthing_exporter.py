@@ -6,11 +6,15 @@ import json
 import os
 import re
 import secrets
+import shutil
+import signal
 import socket
+import ssl
 import subprocess
 import sys
 import threading
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from types import SimpleNamespace
 import urllib.error
@@ -827,6 +831,10 @@ def test_default_bind_address_is_loopback(tmp_path):
     lambda cfg: cfg['targets'][0].update(apiKeyEnv=KEY),  # a key where a variable name belongs
     lambda cfg: cfg['targets'][0].pop('site'),
     lambda cfg: cfg['targets'][0].update(name=7),
+    lambda cfg: cfg['targets'][0].update(caFile=''),
+    lambda cfg: cfg['targets'][0].update(caFile=7),
+    lambda cfg: cfg['targets'][0].update(caFile='/etc/ssl/\x00.pem'),
+    lambda cfg: cfg['targets'][0].update(caFile='/etc/ssl/cert.pem'),  # the URL is http
 ])
 def test_command_refuses_a_bad_config_without_echoing_values(tmp_path, edit):
     cfg = config(target('http://nas-a.example.net:8384'))
@@ -843,6 +851,253 @@ def test_command_refuses_a_config_that_is_not_json(tmp_path):
     result = subprocess.run([sys.executable, '-B', str(EXPORTER), '--config', str(path), '--port', '0'],
                             capture_output=True, text=True, timeout=30)
     assert result.returncode == 2 and 'config' in result.stderr and 'Traceback' not in result.stderr
+
+
+# --- TLS and the CA file -----------------------------------------------------
+
+def test_null_ca_file_is_the_same_as_no_ca_file():
+    plain = target('http://nas-a.example.net:8384')
+    assert exporter.validate_config(config({**plain, 'caFile': None})) == exporter.validate_config(config(plain))
+
+
+def test_https_url_to_a_plain_http_port_gives_tls_error():
+    with FakeSyncthing(routes()) as fake:
+        status, text = scrape(config(target(fake.url.replace('http://', 'https://'))))
+        assert fake.requests == []  # no request line, so no key header, reached the port
+    assert status == 200
+    assert_target_error(text, 'tls_error')
+
+
+def test_a_target_with_no_opener_fails_and_is_not_read_with_the_system_cas():
+    """No call has a default opener, so a target without its own opener gives internal_error."""
+    cfg = exporter.validate_config(config({**target('https://nas-b.example.net:8384'), 'caFile': '/nonexistent.pem'}))
+    assert_target_error(exporter.collect(cfg, {KEY_ENV: KEY}, openers={}), 'internal_error')
+
+
+@pytest.mark.parametrize('content', [None, b'', b'not a certificate ' + MARKER.encode()])
+def test_command_refuses_a_ca_file_that_it_cannot_use(tmp_path, content):
+    """A file that is absent, empty or not PEM stops the start with exit 2. No message names the path."""
+    ca_file = tmp_path / (MARKER + '.pem')
+    if content is not None:
+        ca_file.write_bytes(content)
+    path = tmp_path / 'exporter.json'
+    path.write_text(json.dumps(config({**target('https://nas-b.example.net:8384'), 'caFile': str(ca_file)})))
+    result = subprocess.run([sys.executable, '-B', str(EXPORTER), '--config', str(path), '--port', '0'],
+                            capture_output=True, text=True, timeout=30, env={'PATH': os.environ.get('PATH', ''), KEY_ENV: KEY})
+    assert result.returncode == 2
+    assert 'config' in result.stderr and 'caFile' in result.stderr and 'Traceback' not in result.stderr
+    assert 'listening' not in result.stderr
+    assert MARKER not in result.stdout + result.stderr and KEY not in result.stdout + result.stderr
+
+
+def make_cert(openssl, directory, name='localhost'):
+    """Write a certificate of the shape that Syncthing makes for its GUI: self-signed, not a CA, one DNS name."""
+    cert, key = directory / 'https-cert.pem', directory / 'https-key.pem'
+    subprocess.run([openssl, 'req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes',
+                    '-days', '365', '-subj', f'/CN={name}', '-addext', f'subjectAltName=DNS:{name}',
+                    '-addext', 'basicConstraints=critical,CA:FALSE',
+                    '-addext', 'keyUsage=critical,digitalSignature,keyEncipherment',
+                    '-addext', 'extendedKeyUsage=serverAuth', '-keyout', str(key), '-out', str(cert)],
+                   check=True, capture_output=True, timeout=60)
+    return cert
+
+
+def tools():
+    binary, openssl = shutil.which('syncthing'), shutil.which('openssl')
+    if openssl:  # LibreSSL, the macOS default, has no `x509 -ext`
+        version = subprocess.run([openssl, 'version'], capture_output=True, text=True, timeout=30).stdout
+        openssl = openssl if version.startswith('OpenSSL ') else None
+    if not (binary and openssl):
+        if os.environ.get('ST_REQUIRE_SYNCTHING') == '1':
+            pytest.fail('syncthing and OpenSSL are required')
+        pytest.skip('syncthing or OpenSSL is not on PATH')
+    return binary, openssl
+
+
+def unchecked_opener():
+    """For readiness only: an opener that checks no certificate. The tests check it through the exporter."""
+    context = ssl.create_default_context()
+    context.check_hostname = False
+    context.verify_mode = ssl.CERT_NONE
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=context))
+
+
+@contextlib.contextmanager
+def tls_daemon(tmp, binary, cert_setup=None):
+    """A throwaway Syncthing daemon with GUI TLS on, on loopback only, as `daemon()` in the converge tests.
+
+    `cert_setup(home)` may write https-cert.pem and https-key.pem before the start. Without it, Syncthing
+    makes its own GUI certificate.
+    """
+    home = tmp / 'st'
+    env = {k: v for k, v in os.environ.items()
+           if k not in ('STHOMEDIR', 'STCONFDIR', 'STGUIADDRESS', 'STGUIAPIKEY', 'XDG_CONFIG_HOME', 'XDG_STATE_HOME')}
+    env.update(HOME=str(tmp), STHOMEDIR=str(home), STNORESTART='1', STNOUPGRADE='1', STNOBROWSER='1')
+    subprocess.run([binary, 'generate', '--no-port-probing'], env=env, capture_output=True, check=True, timeout=60)
+    for name in ('https-cert.pem', 'https-key.pem'):  # v2.1.7 `generate` makes neither; a later version may
+        (home / name).unlink(missing_ok=True)
+    if cert_setup:
+        cert_setup(home)
+    port, key = free_port(), 'stkey' + secrets.token_hex(16)
+    config_path = home / 'config.xml'
+    tree = ET.parse(config_path)
+    top = tree.getroot()
+    gui = top.find('gui')
+    gui.set('tls', 'true')
+    for name, value in (('address', f'127.0.0.1:{port}'), ('apikey', key)):
+        child = gui.find(name)
+        if child is None:
+            child = ET.SubElement(gui, name)
+        child.text = value
+    options = top.find('options')
+    for name, value in {'globalAnnounceEnabled': 'false', 'localAnnounceEnabled': 'false', 'relaysEnabled': 'false',
+                        'natEnabled': 'false', 'urAccepted': '-1', 'crashReportingEnabled': 'false',
+                        'autoUpgradeIntervalH': '0', 'startBrowser': 'false'}.items():
+        child = options.find(name)
+        if child is None:
+            child = ET.SubElement(options, name)
+        child.text = value
+    listen = f'tcp://127.0.0.1:{free_port()}'
+    for child in options.findall('listenAddress'):
+        options.remove(child)
+    ET.SubElement(options, 'listenAddress').text = listen
+    for child in top.findall('folder'):
+        top.remove(child)
+    self_device = top.find('device')
+    for child in self_device.findall('address'):
+        self_device.remove(child)
+    ET.SubElement(self_device, 'address').text = listen
+    tree.write(config_path, encoding='utf-8', xml_declaration=True)
+    with (tmp / 'daemon.log').open('w+') as log:
+        process = subprocess.Popen([binary, 'serve', '--no-browser', '--no-restart', '--no-upgrade'], env=env,
+                                   stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            unchecked = unchecked_opener()
+            deadline = time.monotonic() + 60
+            while True:
+                if process.poll() is not None:
+                    log.flush()
+                    log.seek(0)
+                    pytest.fail('syncthing exited: ' + log.read()[-4000:])
+                try:
+                    unchecked.open(f'https://127.0.0.1:{port}/rest/noauth/health', timeout=1).close()
+                    break
+                except OSError:
+                    if time.monotonic() >= deadline:
+                        pytest.fail('syncthing health timed out')
+                    time.sleep(0.2)
+            yield SimpleNamespace(home=home, port=port, key=key)
+        finally:
+            try:
+                os.killpg(process.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait(timeout=5)
+                pytest.fail('syncthing did not stop after SIGTERM')
+            try:
+                os.killpg(process.pid, 0)
+            except ProcessLookupError:
+                pass
+            else:
+                os.killpg(process.pid, signal.SIGKILL)
+                pytest.fail('syncthing process left behind')
+
+
+@pytest.fixture(scope='module')
+def tls_node(tmp_path_factory):
+    """A daemon that serves a test certificate for the name localhost, and a second, unrelated certificate."""
+    binary, openssl = tools()
+    other = make_cert(openssl, tmp_path_factory.mktemp('other-cert'))
+    with tls_daemon(tmp_path_factory.mktemp('tls-node'), binary, lambda home: make_cert(openssl, home)) as node:
+        node.cert, node.other = node.home / 'https-cert.pem', other
+        # The daemon serves the test certificate. It did not make its own.
+        served = ssl.get_server_certificate(('127.0.0.1', node.port))
+        assert ssl.PEM_cert_to_DER_cert(served) == ssl.PEM_cert_to_DER_cert(node.cert.read_text())
+        yield node
+
+
+def tls_target(node, host='localhost', ca_file=None):
+    item = target(f'https://{host}:{node.port}')
+    if ca_file is not None:
+        item['caFile'] = str(ca_file)
+    return item
+
+
+def test_ca_file_lets_the_exporter_read_a_daemon_with_gui_tls_on(tls_node):
+    status, text = scrape(config(tls_target(tls_node, ca_file=tls_node.cert)), environ={KEY_ENV: tls_node.key})
+    samples = parse(text)
+    assert status == 200
+    assert samples[series('target_up', **T)] == 1
+    assert samples[series('target_error', **T, reason='none')] == 0
+    assert samples[series('uptime_seconds', **T)] >= 0
+
+
+@pytest.mark.parametrize(('host', 'trust'), [
+    ('localhost', None),        # no caFile: the system CAs do not trust the GUI certificate
+    ('localhost', 'other'),     # a caFile that holds a different certificate
+    ('127.0.0.1', 'cert'),      # the right certificate, but it does not hold this host
+])
+def test_tls_failures_give_tls_error(tls_node, host, trust):
+    ca_file = getattr(tls_node, trust) if trust else None
+    status, text = scrape(config(tls_target(tls_node, host, ca_file)), environ={KEY_ENV: tls_node.key})
+    assert status == 200
+    assert_target_error(text, 'tls_error')
+
+
+def test_tls_context_trusts_the_file_only_and_checks_the_host_name(tls_node):
+    context = exporter.tls_context(str(tls_node.cert))
+    assert context.cert_store_stats()['x509'] == 1  # no system CA beside the file
+    assert context.check_hostname and context.verify_mode == ssl.CERT_REQUIRED
+
+
+def test_ca_file_is_read_once_at_start(tls_node, tmp_path):
+    ca_file = tmp_path / 'gui.pem'
+    ca_file.write_bytes(tls_node.cert.read_bytes())
+    server = exporter.make_server(config(tls_target(tls_node, ca_file=ca_file)), {KEY_ENV: tls_node.key}, '127.0.0.1', 0)
+    ca_file.unlink()  # the exporter keeps what it read at start
+    thread = threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True)
+    thread.start()
+    try:
+        status, text = http_get(f'http://127.0.0.1:{server.server_address[1]}/metrics')
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert status == 200
+    assert parse(text)[series('target_up', **T)] == 1
+
+
+def test_the_gui_certificate_that_syncthing_makes_holds_the_host_name_only(tmp_path):
+    """The name rule in the README: the certificate is self-signed, not a CA, and names this host only."""
+    binary, openssl = tools()
+    with tls_daemon(tmp_path, binary) as node:
+        cert = node.home / 'https-cert.pem'
+        served = ssl.get_server_certificate(('127.0.0.1', node.port))
+        assert ssl.PEM_cert_to_DER_cert(served) == ssl.PEM_cert_to_DER_cert(cert.read_text())
+        shape = subprocess.run([openssl, 'x509', '-in', str(cert), '-noout', '-ext', 'subjectAltName,basicConstraints'],
+                               capture_output=True, text=True, check=True, timeout=30).stdout
+        same_issuer = subprocess.run([openssl, 'x509', '-in', str(cert), '-noout', '-subject', '-issuer', '-nameopt', 'RFC2253'],
+                                     capture_output=True, text=True, check=True, timeout=30).stdout.splitlines()
+        assert same_issuer[0].removeprefix('subject=') == same_issuer[1].removeprefix('issuer=')  # self-signed
+        assert 'CA:FALSE' in shape
+        names = re.findall(r'(DNS|IP Address|email|URI):([^,\s]+)', shape)
+        assert names == [('DNS', socket.gethostname())]
+        # So, as the CA file, it passes for that name only. The connections go to 127.0.0.1, so no
+        # name lookup is needed: the name to check is the TLS server name.
+        context = exporter.tls_context(str(cert))
+        with socket.create_connection(('127.0.0.1', node.port), timeout=10) as raw:
+            with context.wrap_socket(raw, server_hostname=socket.gethostname()):
+                pass
+        with socket.create_connection(('127.0.0.1', node.port), timeout=10) as raw:
+            with pytest.raises(ssl.SSLCertVerificationError) as failure:
+                context.wrap_socket(raw, server_hostname='127.0.0.1')
+        assert failure.value.verify_code == 64  # X509_V_ERR_IP_ADDRESS_MISMATCH: the chain passes, the name fails
+        status, text = scrape(config(tls_target(node, '127.0.0.1', cert)), environ={KEY_ENV: node.key})
+        assert status == 200
+        assert_target_error(text, 'tls_error')
 
 
 # --- dashboard --------------------------------------------------------------
