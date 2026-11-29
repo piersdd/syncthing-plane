@@ -1,0 +1,6 @@
+{
+  "timeoutSeconds": 5,
+  "targets": [
+    {"name": "nas-a", "site": "site-a", "url": "http://127.0.0.1:8384", "apiKeyEnv": "ST_KEY_NAS_A"}
+  ]
+}

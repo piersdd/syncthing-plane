@@ -1,0 +1,21 @@
+# The configuration holds variable names, not keys. The keys come from the
+# Secret "syncthing-plane-exporter", which this directory does not hold:
+#
+#   kubectl -n syncthing-plane create secret generic syncthing-plane-exporter \
+#     --from-env-file=exporter.env
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: syncthing-plane-exporter
+  namespace: syncthing-plane
+  labels:
+    app.kubernetes.io/name: syncthing-plane-exporter
+data:
+  exporter.json: |
+    {
+      "timeoutSeconds": 5,
+      "targets": [
+        {"name": "nas-a", "site": "site-a", "url": "http://nas-a.example.net:8384", "apiKeyEnv": "ST_KEY_NAS_A"},
+        {"name": "nas-b", "site": "site-b", "url": "http://nas-b.example.net:8384", "apiKeyEnv": "ST_KEY_NAS_B"}
+      ]
+    }

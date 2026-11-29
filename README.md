@@ -531,6 +531,8 @@ The four files must stay together. Each script imports `registry_model.py` from 
 
 The [read API](#the-read-api) is one more file, `syncthing_plane_api.py`, in the same directory. It also needs `git`.
 
+The [exporter](#the-exporter) is optional, and it is one file, `exporter/syncthing_exporter.py`. It uses the standard library only and imports no other file of this repository, so it can live in any directory. Run it with `python3 -B <directory>/syncthing_exporter.py --config exporter.json`. Without Nix, a container needs an image that you build yourself, with Python and this file.
+
 ## A registry repository
 
 A registry repository needs one data file, a copy of three tool files, and one check.
@@ -571,6 +573,8 @@ Run it on every pull request. The check needs no secret and no network. A pull r
 
 [`exporter/syncthing_exporter.py`](exporter/syncthing_exporter.py) is a read-only Prometheus exporter for the Syncthing REST API. It is separate from the two commands: it reads no registry and it changes nothing. One exporter can read many nodes.
 
+The exporter is optional. The two commands and the read API run without it, and the read API reads no metrics.
+
 Each scrape sends GET requests only, to four paths of each target: `/rest/system/status`, `/rest/system/connections`, `/rest/config/folders` and `/rest/db/status`. The exporter follows no redirect, and it uses no proxy from the environment or the system settings. A target that fails gives `syncthing_plane_target_up 0`, and the scrape still answers for the other targets. The `reason` label of `syncthing_plane_target_error` is `tls_error` for a TLS failure, and `connection_error` for a target that does not answer.
 
 The exporter needs the API key of each target, so it is the one part that holds a key away from its node. The configuration file holds the name of an environment variable for each target, not the key:
@@ -599,6 +603,14 @@ Five limits apply to a target:
 - `syncthing-converge` manages a node only when its GUI address is loopback. An exporter on another host can read such a node only through a reverse proxy on that node, for example `tailscale serve`. The proxy serves the whole GUI, not only the REST API, to every client that its network admits. `syncthing-converge` changes no GUI setting. No test in this repository reads a node through such a proxy.
 - A loopback GUI refuses a request whose `Host` header is not loopback. A proxy that sets `Host` to the loopback address passes that check. A proxy that passes the client's `Host` header, as `tailscale serve` does, needs the GUI option `insecureSkipHostcheck`. That option turns off the Syncthing defence against DNS rebinding: a web page in a browser on the node can then reach the GUI on loopback, without the proxy. So with the option on, set a GUI user and password.
 - Without such a proxy, a remote exporter can read only the nodes that you configure by hand, such as the NAS in the example. For a node that `syncthing-converge` manages, the other choice is to run the exporter on the node itself.
+
+The exporter can run in three places:
+
+1. On the Syncthing host, as a service or as a container on the host network. The exporter reads the GUI on loopback, so the key stays on its node, and the GUI host check passes. A scraper must reach the node. [`examples/exporter/compose.yaml`](examples/exporter/compose.yaml) is an example.
+2. In Kubernetes on a private network. One exporter reads many nodes, so it holds every key. The limits above apply: a node that `syncthing-converge` manages needs a proxy that serves its GUI. [`examples/exporter/kubernetes/`](examples/exporter/kubernetes/) holds plain manifests and a NetworkPolicy.
+3. As a service on another host, for example with the NixOS module below. The limits above apply.
+
+A push mode is an open question, for a node that no scraper can reach, such as a laptop that travels. This repository does not build it.
 
 The module docstring lists each metric and its labels. Each metric has the labels `target` and `site`.
 
@@ -637,6 +649,24 @@ $ docker run --rm --env-file exporter.env \
 In rootful Docker or rootful Podman without user namespaces, user 65534 is also the user `nobody` of the host. A host process that runs as `nobody` may be able to read the keys in the environment of the exporter. It may also be able to send the exporter a signal. So give the container a user ID that no other process uses, for example with `--user`, or use rootless Podman.
 
 This repository publishes no image to a registry.
+
+[`examples/exporter/compose.yaml`](examples/exporter/compose.yaml) runs the image on the host network (placement 1). The container has a read-only root, no capabilities and `no-new-privileges`. The exporter reads the GUI at `127.0.0.1:8384`, and it serves `/metrics` on `127.0.0.1:9174`. Put `exporter.json` beside the compose file, and an `exporter.env` file with one `NAME=key` line for each `apiKeyEnv`. Then run `docker compose up -d`. A scraper on another host needs a different `--listen-address`: an address on a private network, which a firewall limits to the scraper.
+
+[`examples/exporter/kubernetes/`](examples/exporter/kubernetes/) holds plain manifests for placement 2, with no Helm chart:
+
+- a namespace that enforces the `restricted` Pod Security Standard;
+- a ConfigMap with the configuration;
+- a Deployment that runs as user 65534, with a read-only root and no service account token;
+- a Service on port 9174;
+- a NetworkPolicy.
+
+The manifests hold no Secret. Create it from your dotenv file:
+
+```console
+$ kubectl -n syncthing-plane create secret generic syncthing-plane-exporter --from-env-file=exporter.env
+```
+
+The Deployment does not pull the image (`imagePullPolicy: IfNotPresent`). Load the image into each node, or push it to a registry of your own and change `image`. The Deployment runs the exporter as user 65534, the user of the image. A process on the node that runs as 65534 may be able to read the keys, for example a pod with the host PID namespace. So set `runAsUser` and `runAsGroup` to an ID that no other process on the node uses. The NetworkPolicy admits one scraper on port 9174: pods labelled `app.kubernetes.io/name: prometheus` in the namespace `monitoring`. It lets the exporter reach DNS, and the targets on port 8384 in the range of its `ipBlock`. Edit both rules for your cluster. A NetworkPolicy has an effect only when the network plugin of the cluster enforces it.
 
 [`dashboards/syncthing-plane.json`](dashboards/syncthing-plane.json) is a Grafana dashboard for these metrics. Import it and select your Prometheus data source.
 

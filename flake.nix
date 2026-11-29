@@ -31,7 +31,7 @@
 
       # The tests read the tool, the exporter, the dashboard, the scrub gate,
       # the image check and the example registry.
-      testSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles ./exporter ./dashboards ./tests ./ci ./nix/image_check.py ./examples ]; };
+      testSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles ./exporter ./dashboards ./tests ./ci ./nix/image_check.py ./examples ./flake.nix ]; };
 
       # Command name -> script.
       commands = {
@@ -142,12 +142,21 @@
 
       checks = forAllSystems (pkgs: {
         # The whole suite. pkgs.syncthing is on PATH for the real-daemon
-        # tests, and ST_REQUIRE_SYNCTHING turns a missing daemon into a
-        # failure, not a skip. The read API tests build git checkouts. The
-        # exporter's TLS test makes a GUI certificate with openssl.
+        # tests, and ST_REQUIRE_SYNCTHING turns a missing daemon or tool into
+        # a failure, not a skip. The read API tests build git checkouts. The
+        # exporter's TLS test makes a GUI certificate with openssl. The
+        # example tests read YAML, and check the compose file and the
+        # Kubernetes manifests against their schemas, offline.
         tests = pkgs.runCommand "syncthing-plane-tests"
           {
-            nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.pytest ])) pkgs.syncthing pkgs.git pkgs.openssl ];
+            nativeBuildInputs = [
+              (pkgs.python3.withPackages (ps: [ ps.pytest ps.pyyaml ]))
+              pkgs.syncthing
+              pkgs.git
+              pkgs.openssl
+              pkgs.docker-compose
+              pkgs.kubectl-validate
+            ];
           } ''
           cp -r ${testSrc} src
           chmod -R u+w src

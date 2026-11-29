@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: syncthing-plane-exporter
+  namespace: syncthing-plane
+  labels:
+    app.kubernetes.io/name: syncthing-plane-exporter
+spec:
+  selector:
+    app.kubernetes.io/name: syncthing-plane-exporter
+  ports:
+    - name: metrics
+      port: 9174
+      targetPort: metrics

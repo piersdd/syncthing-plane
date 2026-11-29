@@ -1,0 +1,52 @@
+# Ingress: the scraper only. Egress: DNS, and the targets only.
+#
+# Edit both rules for your cluster:
+# - the scraper: here, pods labelled app.kubernetes.io/name=prometheus in the
+#   namespace "monitoring";
+# - the targets: here, the documentation range 192.0.2.0/24 on port 8384.
+#   Name the addresses that the exporter reaches each node at, for example
+#   the address of an egress proxy to your private network.
+#
+# The policy takes effect only with a network plugin that enforces it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: syncthing-plane-exporter
+  namespace: syncthing-plane
+  labels:
+    app.kubernetes.io/name: syncthing-plane-exporter
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: syncthing-plane-exporter
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        - protocol: TCP
+          port: 9174
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - ipBlock:
+            cidr: 192.0.2.0/24
+      ports:
+        - protocol: TCP
+          port: 8384
