@@ -10,9 +10,13 @@ leaves out of the image, such as the bash that Python names for `subprocess`.
 The check reads the image config and the member names of every layer. It
 fails when:
 
-- the config is not the declared config;
-- the user is root, the entrypoint does not run Python with -I, or the
-  environment sets PATH;
+- the config is not the declared config: a key differs, is missing, or is
+  extra;
+- the user is root, the entrypoint does not run Python with -I, the
+  environment sets PATH, or the environment names no CA bundle
+  (SSL_CERT_FILE);
+- a layer holds a file outside the store, other than the directories /,
+  /nix and /nix/store;
 - a bin or sbin directory in a layer holds a shell;
 - a layer holds a part of a dropped store path, or a link into one;
 - the store paths in the layers are not the closure less the dropped paths;
@@ -27,6 +31,7 @@ import posixpath
 import sys
 import tarfile
 
+ROOTS = {'/', '/nix', '/nix/store'}
 SHELLS = {'sh', 'bash', 'dash', 'ash', 'zsh', 'ksh', 'mksh', 'csh', 'tcsh', 'fish', 'busybox', 'toybox'}
 STORE = '/nix/store/'
 
@@ -36,7 +41,7 @@ class CheckError(Exception):
 
 
 def read_image(path):
-    """The image config, the layer count, and (name, link target or None) for each member of each layer."""
+    """The image config, the layer count, and (name, link target or None, is a directory) for each member of each layer."""
     members = []
     with tarfile.open(path, 'r:*') as archive:
         manifest = json.load(archive.extractfile('manifest.json'))
@@ -47,23 +52,25 @@ def read_image(path):
         for layer in layers:
             with tarfile.open(fileobj=archive.extractfile(layer), mode='r:*') as inner:
                 for member in inner.getmembers():
-                    name = member.name[2:] if member.name.startswith('./') else member.name
                     link = member.linkname if (member.issym() or member.islnk()) else None
-                    members.append(('/' + name.lstrip('/'), link))
+                    members.append((posixpath.normpath('/' + member.name.lstrip('/')), link, member.isdir()))
     return image_config, len(layers), members
 
 
 def check_config(actual, declared):
     """The container config of the image against the declared config. Returns the CA bundle path."""
-    for key, value in declared.items():
-        if actual.get(key) != value:
+    for key in sorted(set(declared) | set(actual)):
+        if actual.get(key) != declared.get(key):
             raise CheckError(f'the config field {key} is not the declared value')
     if str(actual.get('User', '')).split(':')[0] in ('', '0', 'root'):
         raise CheckError('the user is root')
     entrypoint = actual.get('Entrypoint') or []
     if len(entrypoint) < 3 or '-I' not in entrypoint[1:-1]:
         raise CheckError('the entrypoint does not run Python with -I')
-    env = dict(item.split('=', 1) for item in actual.get('Env') or [])
+    items = actual.get('Env') or []
+    if any('=' not in item for item in items):
+        raise CheckError('an environment item has no =')
+    env = dict(item.split('=', 1) for item in items)
     if 'PATH' in env:
         raise CheckError('the environment sets PATH')
     if 'SSL_CERT_FILE' not in env:
@@ -80,7 +87,9 @@ def store_path_of(name):
 
 
 def check_layers(members, closure, dropped, needed):
-    for name, link in members:
+    for name, link, is_dir in members:
+        if not name.startswith(STORE) and not (name in ROOTS and is_dir):
+            raise CheckError('a layer holds a file outside the store')
         if posixpath.basename(name) in SHELLS and posixpath.basename(posixpath.dirname(name)) in ('bin', 'sbin'):
             raise CheckError('a bin or sbin directory holds a shell')
         for path in dropped:
@@ -88,10 +97,10 @@ def check_layers(members, closure, dropped, needed):
                 raise CheckError('a layer holds a part of a dropped store path')
             if link is not None and path in link:
                 raise CheckError('a layer holds a link into a dropped store path')
-    present = {store_path_of(name) for name, _ in members} - {None}
+    present = {store_path_of(name) for name, _, _ in members} - {None}
     if present != set(closure) - set(dropped):
         raise CheckError(f'the layers hold {len(present)} store paths, not the {len(set(closure) - set(dropped))} of the closure less the dropped paths')
-    names = {name for name, _ in members}
+    names = {name for name, _, _ in members}
     for path in needed:
         if path not in names:
             raise CheckError('a file that the config names is not in a layer')

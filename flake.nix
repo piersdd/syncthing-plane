@@ -77,8 +77,8 @@
 
       # The exporter as a container image, for each Linux system: the
       # interpreter, the exporter script and the CA bundle, and no shell.
-      # Python names a store bash for `subprocess` with `shell=True`, and
-      # some scripts in its closure name that bash in their shebangs. The
+      # Python names a store bash for `subprocess` with `shell=True`. Some
+      # scripts in its closure name that bash in their shebangs. The
       # exporter runs neither, so the image leaves that bash out.
       # dockerTools adds no store path itself (`includeStorePaths = false`):
       # the one layer holds a copy of the closure, less the dropped paths.
@@ -220,9 +220,9 @@
           touch "$out"
         '';
       } // nixpkgs.lib.optionalAttrs (isLinux pkgs) {
-        # The image builds. Its config is the declared config, and its layers
-        # hold the closure less the dropped paths, and no shell
-        # (nix/image_check.py).
+        # The image builds, and nix/image_check.py checks it:
+        # - its config is the declared config;
+        # - its layers hold the closure less the dropped paths, and no shell.
         image = pkgs.runCommand "syncthing-plane-image"
           {
             nativeBuildInputs = [ pkgs.python3 ];

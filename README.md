@@ -632,7 +632,7 @@ $ docker run --rm --env-file exporter.env \
     --config /etc/syncthing-plane/exporter.json --listen-address 0.0.0.0
 ```
 
-In rootful Docker without user namespaces, user 65534 is also the user `nobody` of the host. A host process that runs as `nobody` can then read the keys in the environment of the exporter. So give the container a user ID that no other process uses, for example with `--user`, or use rootless Podman.
+In rootful Docker or rootful Podman without user namespaces, user 65534 is also the user `nobody` of the host. A host process that runs as `nobody` may be able to read the keys in the environment of the exporter. It may also be able to send the exporter a signal. So give the container a user ID that no other process uses, for example with `--user`, or use rootless Podman.
 
 This repository publishes no image to a registry.
 

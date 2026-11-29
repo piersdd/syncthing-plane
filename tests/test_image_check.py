@@ -34,9 +34,13 @@ CLOSURE = [PYTHON, SCRIPT, CACERT, BASH]
 FILES = [f'{PYTHON}/bin/python3', SCRIPT, BUNDLE]
 
 
-def write_image(path, config, files, links=()):
+def write_image(path, config, files, links=(), dirs=()):
     layer = io.BytesIO()
     with tarfile.open(fileobj=layer, mode='w') as inner:
+        for name in dirs:
+            info = tarfile.TarInfo('.' + name)
+            info.type = tarfile.DIRTYPE
+            inner.addfile(info)
         for name in files:
             inner.addfile(tarfile.TarInfo('.' + name))
         for name, target in links:
@@ -53,9 +57,9 @@ def write_image(path, config, files, links=()):
             archive.addfile(info, io.BytesIO(data))
 
 
-def run(tmp_path, capsys, config=None, files=FILES, links=(), declared=None):
+def run(tmp_path, capsys, config=None, files=FILES, links=(), declared=None, dirs=()):
     image, declared_file, closure_file = tmp_path / 'image.tar.gz', tmp_path / 'config.json', tmp_path / 'closure'
-    write_image(image, DECLARED if config is None else config, files, links)
+    write_image(image, DECLARED if config is None else config, files, links, dirs)
     declared_file.write_text(json.dumps(DECLARED if declared is None else declared))
     closure_file.write_text('\n'.join(CLOSURE) + '\n')
     code = check.main([str(image), '--config', str(declared_file), '--closure', str(closure_file), '--dropped', BASH])
@@ -66,14 +70,28 @@ def test_an_image_with_the_declared_config_and_the_closure_less_bash_passes(tmp_
     assert run(tmp_path, capsys) == (0, 'image check: OK: 1 layers, 3 members, 3 store paths\n')
 
 
+def test_the_directories_above_the_store_are_allowed(tmp_path, capsys):
+    """dockerTools writes the members ./, ./nix and ./nix/store."""
+    code, out = run(tmp_path, capsys, dirs=['/', '/nix', '/nix/store'])
+    assert (code, out) == (0, 'image check: OK: 1 layers, 6 members, 3 store paths\n')
+
+
 @pytest.mark.parametrize('change, message', [
     ({'Cmd': ['--config', '/other.json']}, 'the config field Cmd is not the declared value'),
     ({'User': '0:0'}, 'the config field User is not the declared value'),
     ({'Env': [f'SSL_CERT_FILE={BUNDLE}', 'PATH=/bin']}, 'the config field Env is not the declared value'),
+    ({'Healthcheck': {'Test': ['CMD-SHELL', 'true']}}, 'the config field Healthcheck is not the declared value'),
+    ({'WorkingDir': '/tmp'}, 'the config field WorkingDir is not the declared value'),
 ])
 def test_a_config_that_is_not_the_declared_config_fails(tmp_path, capsys, change, message):
     code, out = run(tmp_path, capsys, config={**DECLARED, **change})
     assert (code, out) == (1, f'image check: FAIL: {message}\n')
+
+
+def test_a_config_that_lacks_a_declared_key_fails(tmp_path, capsys):
+    config = {key: value for key, value in DECLARED.items() if key != 'ExposedPorts'}
+    code, out = run(tmp_path, capsys, config=config)
+    assert (code, out) == (1, 'image check: FAIL: the config field ExposedPorts is not the declared value\n')
 
 
 @pytest.mark.parametrize('change, message', [
@@ -82,6 +100,7 @@ def test_a_config_that_is_not_the_declared_config_fails(tmp_path, capsys, change
     ({'Entrypoint': [f'{PYTHON}/bin/python3', '-B', SCRIPT]}, 'the entrypoint does not run Python with -I'),
     ({'Env': [f'SSL_CERT_FILE={BUNDLE}', 'PATH=/bin']}, 'the environment sets PATH'),
     ({'Env': []}, 'the environment names no CA bundle'),
+    ({'Env': [f'SSL_CERT_FILE={BUNDLE}', 'NOVALUE']}, 'an environment item has no ='),
 ])
 def test_a_declared_config_that_breaks_a_rule_fails(tmp_path, capsys, change, message):
     """The rules hold even when the flake declares the wrong value."""
@@ -91,7 +110,10 @@ def test_a_declared_config_that_breaks_a_rule_fails(tmp_path, capsys, change, me
 
 
 @pytest.mark.parametrize('extra, message', [
-    (['/bin/sh'], 'a bin or sbin directory holds a shell'),
+    (['/bin/sh'], 'a layer holds a file outside the store'),
+    (['/usr/libexec/bash'], 'a layer holds a file outside the store'),
+    (['/usr/lib/libextra.so'], 'a layer holds a file outside the store'),
+    (['/nix'], 'a layer holds a file outside the store'),  # a file, not the directory
     ([f'{PYTHON}/bin/bash'], 'a bin or sbin directory holds a shell'),
     ([f'{BASH}/share/doc'], 'a layer holds a part of a dropped store path'),
     (['/nix/store/eeee-extra/lib/libextra.so'], 'the layers hold 4 store paths, not the 3 of the closure less the dropped paths'),
