@@ -134,7 +134,7 @@ def test_kubernetes_holds_one_of_each_kind_and_no_secret():
     assert kinds == ['ConfigMap', 'Deployment', 'Namespace', 'NetworkPolicy', 'Service']
 
 
-def test_kubernetes_namespace_comes_first_so_one_apply_of_the_directory_works():
+def test_kubernetes_namespace_file_sorts_first_so_it_applies_first():
     first = sorted(KUBERNETES.glob('*.yaml'))[0]
     assert [doc['kind'] for doc in yaml_module().safe_load_all(first.read_text()) if doc] == ['Namespace']
 

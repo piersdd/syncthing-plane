@@ -20,10 +20,10 @@ spec:
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
-      # Not 65534, the user of the image: a process on the node that runs as
-      # 65534, such as a node exporter, may be able to read the keys. This ID
-      # is one that no other process on the node should use; change it if
-      # one does (README, "The exporter").
+      # Not 65534, the user of the image. A process on the node that runs as
+      # 65534, such as a node exporter, may be able to read the keys. If
+      # another process on the node uses 10001, set a free ID (README, "The
+      # exporter").
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001

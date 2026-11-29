@@ -15,10 +15,11 @@ services:
     image: syncthing-plane-exporter:latest
     pull_policy: never
     network_mode: host
-    # The image user is 65534, which is the user nobody of the host in
-    # rootful Docker. This ID is one that no other process should use;
-    # change it if one does (README, "The exporter"). The user must be able
-    # to read exporter.json.
+    # Not 65534, the user of the image. In rootful Docker, 65534 is the user
+    # nobody of the host, and a host process that runs as nobody may be able
+    # to read the keys. If another process on the host uses 10001, set a free
+    # ID (README, "The exporter"). The user must be able to read
+    # exporter.json.
     user: "10001:10001"
     read_only: true
     cap_drop: [ALL]

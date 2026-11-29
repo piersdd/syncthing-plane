@@ -606,7 +606,7 @@ Five limits apply to a target:
 
 The exporter has three placements, the places where it can run:
 
-1. On the Syncthing host, as a service or as a container on the host network. The exporter reads the GUI on loopback, so the key stays on its node, and the GUI host check passes. A scraper must reach the node. [`examples/exporter/compose.yaml`](examples/exporter/compose.yaml) is an example. A loopback URL needs GUI TLS off. With GUI TLS on, Syncthing answers an `http://` request with a redirect to `https://`, and the exporter follows no redirect. `https://127.0.0.1` fails the host name check.
+1. On the Syncthing host, as a service or as a container on the host network. The exporter reads the GUI on loopback, so the key stays on its node, and the GUI host check passes. A scraper must reach the node. [`examples/exporter/compose.yaml`](examples/exporter/compose.yaml) is an example. With GUI TLS on, Syncthing answers an `http://` request with a redirect to `https://`, and the exporter follows no redirect. The certificate that Syncthing makes holds only the host name, so `https://127.0.0.1` fails the host name check. So with that certificate, a loopback URL needs GUI TLS off.
 2. In Kubernetes on a private network. One exporter reads many nodes, so it holds every key. The limits above apply: a node that `syncthing-converge` manages needs a proxy that serves its GUI. [`examples/exporter/kubernetes/`](examples/exporter/kubernetes/) holds plain manifests and a NetworkPolicy.
 3. As a service on another host, for example with the NixOS module below. The limits above apply.
 
@@ -672,9 +672,15 @@ The Deployment never pulls the image (`imagePullPolicy: Never`), so load the ima
 
 The Deployment runs the exporter as user 10001, not as 65534, the user of the image. A process on the node that runs as 65534 may be able to read the keys, for example a node exporter with the host PID namespace. If another process on the node uses 10001, set `runAsUser` and `runAsGroup` to a free ID.
 
-The ConfigMap names `http://` targets. With such a URL, each key travels in clear text to its node, so use it only on a network that you trust. For `https://`, add a `caFile` for each target, and mount the CA files in the pod.
+The ConfigMap names `http://` targets. With such a URL, each key travels in clear text to its node, so use it only on a network that you trust. For `https://` to a self-signed certificate, add a `caFile` for each target, and mount the CA files in the pod. A certificate from a public CA, for example from `tailscale serve`, passes with the CA bundle of the image.
 
-The NetworkPolicy admits one scraper on port 9174: pods labelled `app.kubernetes.io/name: prometheus` in the namespace `monitoring`. It lets the exporter reach DNS, and the targets on port 8384 in the range of its `ipBlock`. Edit both rules for your cluster, including the target port: a proxy that serves a GUI can use another port, for example 443. A NetworkPolicy has an effect only when the network plugin of the cluster enforces it.
+The NetworkPolicy admits one scraper on port 9174: pods labelled `app.kubernetes.io/name: prometheus` in the namespace `monitoring`. It lets the exporter reach DNS, and the targets on port 8384 in the range of its `ipBlock`. Edit the rules for your cluster:
+
+- the scraper;
+- the targets and their port: a proxy that serves a GUI can use another port, for example 443;
+- DNS, when your cluster serves DNS from other pods or from another address than the `kube-dns` pods in `kube-system`, for example with NodeLocal DNSCache.
+
+A NetworkPolicy has an effect only when the network plugin of the cluster enforces it.
 
 [`dashboards/syncthing-plane.json`](dashboards/syncthing-plane.json) is a Grafana dashboard for these metrics. Import it and select your Prometheus data source.
 
@@ -723,13 +729,13 @@ The flake has four checks on each system:
 
 On Linux, a fifth check, `image`, builds the container image and checks it.
 
-To run the suite without the flake, you need Python with pytest and PyYAML. You also need these on `PATH`: Syncthing, OpenSSL, `docker-compose` and `kubectl-validate`.
+To run the suite without the flake, you need Python with pytest and PyYAML. You also need these on `PATH`: `git`, Syncthing, OpenSSL, `docker-compose` and `kubectl-validate`.
 
 ```console
 $ python3 -B -m pytest -q -p no:cacheprovider
 ```
 
-Every fixture is synthetic. Some tests start a real Syncthing daemon on loopback in a temporary directory. A test that needs a missing tool skips. Set `ST_REQUIRE_SYNCTHING=1` to make a missing daemon or tool a failure; the flake check sets it.
+Every fixture is synthetic. Some tests start a real Syncthing daemon on loopback in a temporary directory. Without `git`, the read API tests fail. A test that needs one of the other tools skips when the tool is missing. Set `ST_REQUIRE_SYNCTHING=1` to make a missing daemon or tool a failure; the flake check sets it.
 
 [`tests/test_example_registry.py`](tests/test_example_registry.py) loads the example registry and runs the quick start, so the example stays valid.
 
