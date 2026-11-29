@@ -14,7 +14,10 @@ Config file (JSON):
       "timeoutSeconds": 5,
       "targets": [
         {"name": "nas-a", "site": "site-a",
-         "url": "http://nas-a.example.net:8384", "apiKeyEnv": "ST_KEY_NAS_A"}
+         "url": "http://nas-a.example.net:8384", "apiKeyEnv": "ST_KEY_NAS_A"},
+        {"name": "nas-b", "site": "site-a",
+         "url": "https://nas-b.example.net:8384", "apiKeyEnv": "ST_KEY_NAS_B",
+         "caFile": "/etc/syncthing-plane/nas-b-gui.pem"}
       ]
     }
 
@@ -22,6 +25,12 @@ Config file (JSON):
 target holds no query, no fragment and no credentials. `apiKeyEnv` names
 the environment variable that holds the API key of that target. The key comes
 from the environment only. The exporter does not print, log or export a key.
+
+`caFile` is optional, and only for an https URL. It names a PEM file of
+certificates. For that target, the exporter trusts these certificates in place
+of the system CAs, and it still checks the host name. The exporter reads the
+file at start, so restart it after the file changes. A null `caFile` is the
+same as no `caFile`.
 
 Each scrape sends GET requests only, to four paths of each target:
 `/rest/system/status`, `/rest/system/connections`, `/rest/config/folders` and
@@ -46,7 +55,10 @@ Metrics. All are gauges. All carry the labels `target` and `site`.
                                           A state outside the Syncthing form is "other".
 
 The `reason` label holds one of the strings in REASONS. A failed target gives
-`target_up 0` and the scrape still answers 200 for the other targets.
+`target_up 0` and the scrape still answers 200 for the other targets. A TLS
+failure, such as a certificate that the exporter does not trust or a host name
+that the certificate does not hold, gives the reason "tls_error". A target that
+does not answer gives "connection_error".
 """
 import argparse
 import concurrent.futures
@@ -55,6 +67,7 @@ import json
 import math
 import os
 import re
+import ssl
 import sys
 import threading
 import time
@@ -77,7 +90,7 @@ DB_STATUS_PATH = '/rest/db/status'
 API_PATHS = (STATUS_PATH, CONNECTIONS_PATH, FOLDERS_PATH, DB_STATUS_PATH)
 
 # Every value that a `reason` label can hold.
-REASONS = ('none', 'missing_api_key', 'connection_error', 'timeout', 'http_error',
+REASONS = ('none', 'missing_api_key', 'connection_error', 'tls_error', 'timeout', 'http_error',
            'invalid_json', 'invalid_shape', 'response_too_large', 'internal_error')
 
 # Limits on what one target can make the exporter do.
@@ -123,7 +136,7 @@ class ResponseTooLarge(Exception):
 # --- config -----------------------------------------------------------------
 
 ENV_NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
-TARGET_FIELDS = ('name', 'site', 'url', 'apiKeyEnv')
+TARGET_FIELDS = ('name', 'site', 'url', 'apiKeyEnv')  # each target also may name a caFile
 
 
 def validate_config(config):
@@ -163,7 +176,17 @@ def validate_config(config):
         if target['name'] in names:
             raise ConfigError(f'{where}.name repeats the name of an earlier target')
         names.add(target['name'])
-        checked.append({field: target[field] for field in TARGET_FIELDS})
+        item = {field: target[field] for field in TARGET_FIELDS}
+        ca_file = target.get('caFile')
+        if ca_file is not None:
+            if not isinstance(ca_file, str) or not ca_file:
+                raise ConfigError(f'{where}.caFile must be a string that is not empty')
+            if '\x00' in ca_file:
+                raise ConfigError(f'{where}.caFile must not hold a NUL character')
+            if parts.scheme != 'https':
+                raise ConfigError(f'{where}.caFile needs an https URL')
+            item['caFile'] = ca_file
+        checked.append(item)
     return {'timeoutSeconds': timeout, 'targets': checked}
 
 
@@ -187,12 +210,53 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-# No proxy, whatever the environment or the system settings say. A proxy would
-# receive the API key header of every plain-http request.
-OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
+def make_opener(context=None):
+    """Return an opener with no proxy and no redirect. `context` replaces the default TLS context.
+
+    No proxy, whatever the environment or the system settings say: a proxy would
+    receive the API key header of every plain-http request.
+    """
+    handlers = [urllib.request.ProxyHandler({}), NoRedirect]
+    if context is not None:
+        handlers.append(urllib.request.HTTPSHandler(context=context))
+    return urllib.request.build_opener(*handlers)
 
 
-def get_json(base_url, path, api_key, timeout, params=None):
+OPENER = make_opener()  # the system CAs
+
+
+def tls_context(ca_file):
+    """Return a client context that trusts the certificates in ca_file and no others.
+
+    The context checks the host name and requires a certificate, as the default
+    context does. Only the source of trust changes.
+    """
+    return ssl.create_default_context(cafile=ca_file)
+
+
+def tls_openers(config):
+    """Return target name -> opener for every target. Messages name the field, not the path.
+
+    A target with a caFile gets an opener that trusts that file only. Each other
+    target gets OPENER.
+    """
+    openers = {}
+    for index, target in enumerate(config['targets']):
+        if 'caFile' not in target:
+            openers[target['name']] = OPENER
+            continue
+        where = f'targets[{index}].caFile'
+        try:
+            context = tls_context(target['caFile'])
+        except ssl.SSLError:  # a subclass of OSError, so it comes first
+            raise ConfigError(f'{where} holds no PEM certificate') from None
+        except OSError as exc:
+            raise ConfigError(f'{where}: cannot read the file ({exc.strerror})') from None
+        openers[target['name']] = make_opener(context)
+    return openers
+
+
+def get_json(base_url, path, api_key, timeout, params=None, *, opener):
     """GET one of API_PATHS from a target and decode the JSON body."""
     assert path in API_PATHS
     url = base_url.rstrip('/') + path
@@ -203,7 +267,7 @@ def get_json(base_url, path, api_key, timeout, params=None):
     # request, so a body that arrives a few bytes at a time cannot hold a scrape.
     deadline = time.monotonic() + timeout
     chunks, size = [], 0
-    with OPENER.open(request, timeout=timeout) as response:
+    with opener.open(request, timeout=timeout) as response:
         while True:
             if time.monotonic() > deadline:
                 raise TimeoutError
@@ -229,6 +293,8 @@ def reason_for(exc):
         return 'invalid_json'
     if isinstance(exc, TimeoutError) or isinstance(getattr(exc, 'reason', None), TimeoutError):
         return 'timeout'
+    if isinstance(exc, ssl.SSLError) or isinstance(getattr(exc, 'reason', None), ssl.SSLError):
+        return 'tls_error'
     if isinstance(exc, (OSError, http.client.HTTPException)):
         return 'connection_error'
     return 'internal_error'
@@ -257,10 +323,10 @@ def text_or_none(value):
 
 # --- collection -------------------------------------------------------------
 
-def collect_folder(target, api_key, timeout, labels, folder_id):
+def collect_folder(target, api_key, timeout, labels, folder_id, opener):
     """Return the samples of one folder. A failure gives folder_up 0 and one folder_error."""
     try:
-        db = expect(get_json(target['url'], DB_STATUS_PATH, api_key, timeout, {'folder': folder_id}), dict)
+        db = expect(get_json(target['url'], DB_STATUS_PATH, api_key, timeout, {'folder': folder_id}, opener=opener), dict)
         need_bytes = count(db.get('needBytes'))
         global_bytes = count(db.get('globalBytes'))
         in_sync_bytes = count(db.get('inSyncBytes'))
@@ -279,9 +345,11 @@ def collect_folder(target, api_key, timeout, labels, folder_id):
     ]
 
 
-def collect_target(target, environ, timeout):
+def collect_target(target, environ, timeout, openers):
     """Return the samples of one target as (short name, labels, value)."""
     labels = {'target': target['name'], 'site': target['site']}
+    # A missing opener raises, so a target never falls back to the system CAs.
+    opener = openers[target['name']]
 
     def down(reason):
         return [('target_up', labels, 0), ('target_error', {**labels, 'reason': reason}, 1)]
@@ -293,9 +361,9 @@ def collect_target(target, environ, timeout):
     # Read and check the three target calls before the first sample, so that a
     # bad answer gives the two "down" samples and nothing else.
     try:
-        status = expect(get_json(target['url'], STATUS_PATH, api_key, timeout), dict)
-        connections = expect(get_json(target['url'], CONNECTIONS_PATH, api_key, timeout), dict)
-        folders = expect(get_json(target['url'], FOLDERS_PATH, api_key, timeout), list)
+        status = expect(get_json(target['url'], STATUS_PATH, api_key, timeout, opener=opener), dict)
+        connections = expect(get_json(target['url'], CONNECTIONS_PATH, api_key, timeout, opener=opener), dict)
+        folders = expect(get_json(target['url'], FOLDERS_PATH, api_key, timeout, opener=opener), list)
         uptime = count(status.get('uptime'))
         peers = connections.get('connections')
         peers = {} if peers is None else expect(peers, dict)
@@ -323,7 +391,7 @@ def collect_target(target, environ, timeout):
             continue
         seen.add(folder_id)
         f_labels = {**labels, 'folder': folder_id, 'folder_label': folder_label}
-        samples += collect_folder(target, api_key, timeout, f_labels, folder_id)
+        samples += collect_folder(target, api_key, timeout, f_labels, folder_id, opener)
     return samples
 
 
@@ -352,11 +420,14 @@ def render(samples):
     return '\n'.join(lines) + '\n'
 
 
-def collect(config, environ):
-    """Scrape every target and return the exposition text. A target cannot break the scrape."""
+def collect(config, environ, openers):
+    """Scrape every target and return the exposition text. A target cannot break the scrape.
+
+    `openers` comes from tls_openers(config), which reads the CA files.
+    """
     def one(target):
         try:
-            return collect_target(target, environ, config['timeoutSeconds'])
+            return collect_target(target, environ, config['timeoutSeconds'], openers)
         except Exception:
             labels = {'target': target['name'], 'site': target['site']}
             return [('target_up', labels, 0), ('target_error', {**labels, 'reason': 'internal_error'}, 1)]
@@ -371,8 +442,12 @@ def collect(config, environ):
 # --- HTTP server ------------------------------------------------------------
 
 def make_server(config, environ, address=DEFAULT_ADDRESS, port=DEFAULT_PORT, client_timeout=CLIENT_TIMEOUT):
-    """Return an HTTP server that is bound and not yet serving. `environ` supplies the API keys."""
+    """Return an HTTP server that is bound and not yet serving. `environ` supplies the API keys.
+
+    A CA file that does not load raises ConfigError, before the bind.
+    """
     config = validate_config(config)
+    openers = tls_openers(config)  # once, at start
     # One scrape at a time. Many clients then cannot multiply the load on a target.
     one_scrape = threading.Lock()
 
@@ -389,7 +464,7 @@ def make_server(config, environ, address=DEFAULT_ADDRESS, port=DEFAULT_PORT, cli
                 return
             try:
                 with one_scrape:
-                    body = collect(config, environ).encode('utf-8')
+                    body = collect(config, environ, openers).encode('utf-8')
             except Exception:  # no traceback: it could hold response content
                 self.reply(500, b'scrape failed\n')
                 return
@@ -416,7 +491,7 @@ def build_parser():
         prog=PROG, description='Read-only Prometheus exporter for the Syncthing REST API.',
         epilog='API keys come from the environment variables that the config names in apiKeyEnv.')
     parser.add_argument('--config', required=True, metavar='FILE',
-                        help='JSON config: {"timeoutSeconds": 5, "targets": [{"name", "site", "url", "apiKeyEnv"}]}')
+                        help='JSON config: {"timeoutSeconds": 5, "targets": [{"name", "site", "url", "apiKeyEnv", "caFile" (optional)}]}')
     parser.add_argument('--listen-address', default=DEFAULT_ADDRESS, metavar='A',
                         help='IPv4 bind address (default: %(default)s)')
     parser.add_argument('--port', type=int, default=DEFAULT_PORT, metavar='N',
@@ -427,12 +502,10 @@ def build_parser():
 def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
-        config = load_config(args.config)
-    except ConfigError as exc:
+        server = make_server(load_config(args.config), os.environ, args.listen_address, args.port)
+    except ConfigError as exc:  # load_config turns its own OSError into a ConfigError
         print(f'{PROG}: config: {exc}', file=sys.stderr)
         return 2
-    try:
-        server = make_server(config, os.environ, args.listen_address, args.port)
     except (OSError, OverflowError) as exc:
         print(f'{PROG}: cannot bind {args.listen_address}:{args.port} ({exc.__class__.__name__})', file=sys.stderr)
         return 1

@@ -99,10 +99,11 @@
       checks = forAllSystems (pkgs: {
         # The whole suite. pkgs.syncthing is on PATH for the real-daemon
         # tests, and ST_REQUIRE_SYNCTHING turns a missing daemon into a
-        # failure, not a skip. The read API tests build git checkouts.
+        # failure, not a skip. The read API tests build git checkouts. The
+        # exporter's TLS test makes a GUI certificate with openssl.
         tests = pkgs.runCommand "syncthing-plane-tests"
           {
-            nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.pytest ])) pkgs.syncthing pkgs.git ];
+            nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.pytest ])) pkgs.syncthing pkgs.git pkgs.openssl ];
           } ''
           cp -r ${testSrc} src
           chmod -R u+w src
@@ -154,6 +155,12 @@
               repeatedNameRefused = builtins.length (failed {
                 targets = map (url: { name = "nas-a"; site = "site-a"; inherit url; apiKeyEnv = "ST_KEY_NAS_A"; })
                   [ "http://nas-a.example.net:8384" "http://nas-b.example.net:8384" ];
+              }) == 1;
+              caFileWithHttpsAccepted = failed {
+                targets = [{ name = "nas-b"; site = "site-a"; url = "https://nas-b.example.net:8384"; apiKeyEnv = "ST_KEY_NAS_B"; caFile = "/etc/syncthing-plane/nas-b-gui.pem"; }];
+              } == [ ];
+              caFileWithHttpRefused = builtins.length (failed {
+                targets = [{ name = "nas-a"; site = "site-a"; url = "http://nas-a.example.net:8384"; apiKeyEnv = "ST_KEY_NAS_A"; caFile = "/etc/syncthing-plane/nas-a-gui.pem"; }];
               }) == 1;
             };
             wrong = builtins.attrNames (nixpkgs.lib.filterAttrs (_: ok: !ok) facts);
