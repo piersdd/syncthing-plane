@@ -29,9 +29,9 @@
       exporterScript = ./exporter/syncthing_exporter.py;
       packageSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles exporterScript ]; };
 
-      # The tests read the tool, the exporter, the dashboard, the scrub gate
-      # and the example registry.
-      testSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles ./exporter ./dashboards ./tests ./ci ./examples ]; };
+      # The tests read the tool, the exporter, the dashboard, the scrub gate,
+      # the image check and the example registry.
+      testSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles ./exporter ./dashboards ./tests ./ci ./nix/image_check.py ./examples ]; };
 
       # Command name -> script.
       commands = {
@@ -75,22 +75,32 @@
           '') commands)}
         '';
 
-      # The exporter as a container image, for each Linux system. It holds
-      # the interpreter, the CA bundle and the exporter script: no shell and
-      # no PATH. Python's `subprocess` names a store bash for `shell=True`, so
-      # that bash is in the closure of the interpreter. The exporter starts no
-      # subprocess, so the image leaves that bash out. dockerTools adds no
-      # store path itself (`includeStorePaths = false`): the one layer holds a
-      # copy of the closure, less the dropped paths. The layering pipeline of
-      # dockerTools could drop a path too, but it needs python-igraph, which
-      # the binary cache does not hold for every Linux system. The `image`
-      # check reads what the image holds.
+      # The exporter as a container image, for each Linux system: the
+      # interpreter, the exporter script and the CA bundle, and no shell.
+      # Python names a store bash for `subprocess` with `shell=True`, and
+      # some scripts in its closure name that bash in their shebangs. The
+      # exporter runs neither, so the image leaves that bash out.
+      # dockerTools adds no store path itself (`includeStorePaths = false`):
+      # the one layer holds a copy of the closure, less the dropped paths.
+      # The layering pipeline of dockerTools can also drop a path, but it
+      # needs python-igraph, and at this nixpkgs pin the binary cache does
+      # not hold python-igraph for aarch64-linux.
       imageDropped = pkgs: [ "${pkgs.bashNonInteractive}" ];
-      imageEntrypoint = pkgs: [ "${pkgs.python3}/bin/python3" "-I" "-B" "${exporterScript}" ];
-      imageCaBundle = pkgs: "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+      imageClosure = pkgs: pkgs.writeClosure [ pkgs.python3 exporterScript pkgs.cacert ];
+      imageConfig = pkgs: {
+        Entrypoint = [ "${pkgs.python3}/bin/python3" "-I" "-B" "${exporterScript}" ];
+        Cmd = [ "--config" "/etc/syncthing-plane/exporter.json" ];
+        User = "65534:65534";
+        Env = [ "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt" ];
+        ExposedPorts."9174/tcp" = { };
+        Labels = {
+          "org.opencontainers.image.title" = "syncthing-plane-exporter";
+          "org.opencontainers.image.description" = "Read-only Prometheus exporter for the Syncthing REST API";
+          "org.opencontainers.image.licenses" = "Apache-2.0";
+        };
+      };
       mkExporterImage = pkgs:
         let
-          closure = pkgs.writeClosure [ pkgs.python3 exporterScript pkgs.cacert ];
           dropped = pkgs.writeText "syncthing-plane-exporter-dropped" (nixpkgs.lib.concatLines (imageDropped pkgs));
         in
         pkgs.dockerTools.buildLayeredImage {
@@ -99,24 +109,13 @@
           includeStorePaths = false;
           extraCommands = ''
             mkdir -p nix/store
-            grep -v -x -F -f ${dropped} ${closure} | while read -r path; do
+            grep -v -x -F -f ${dropped} ${imageClosure pkgs} | while read -r path; do
               cp -a "$path" nix/store/
             done
           '';
-          config = {
-            Entrypoint = imageEntrypoint pkgs;
-            Cmd = [ "--config" "/etc/syncthing-plane/exporter.json" ];
-            User = "65534:65534";
-            Env = [ "SSL_CERT_FILE=${imageCaBundle pkgs}" ];
-            ExposedPorts."9174/tcp" = { };
-            Labels = {
-              "org.opencontainers.image.title" = "syncthing-plane-exporter";
-              "org.opencontainers.image.description" = "Read-only Prometheus exporter for the Syncthing REST API";
-              "org.opencontainers.image.licenses" = "Apache-2.0";
-            };
-          };
+          config = imageConfig pkgs;
         };
-      linux = pkgs: pkgs.stdenv.hostPlatform.isLinux;
+      isLinux = pkgs: pkgs.stdenv.hostPlatform.isLinux;
     in
     {
       # The exporter as a systemd unit. The module takes the script from this
@@ -129,7 +128,7 @@
       packages = forAllSystems (pkgs: rec {
         syncthing-plane = mkTool pkgs;
         default = syncthing-plane;
-      } // nixpkgs.lib.optionalAttrs (linux pkgs) {
+      } // nixpkgs.lib.optionalAttrs (isLinux pkgs) {
         exporter-image = mkExporterImage pkgs;
       });
 
@@ -220,17 +219,18 @@
           "$git" --version > /dev/null
           touch "$out"
         '';
-      } // nixpkgs.lib.optionalAttrs (linux pkgs) {
-        # The image config, and no shell or dropped path in any layer.
+      } // nixpkgs.lib.optionalAttrs (isLinux pkgs) {
+        # The image builds. Its config is the declared config, and its layers
+        # hold the closure less the dropped paths, and no shell
+        # (nix/image_check.py).
         image = pkgs.runCommand "syncthing-plane-image"
           {
             nativeBuildInputs = [ pkgs.python3 ];
           } ''
           python3 -I -B ${./nix/image_check.py} ${self.packages.${pkgs.stdenv.hostPlatform.system}.exporter-image} \
-            --python ${builtins.elemAt (imageEntrypoint pkgs) 0} \
-            --script ${exporterScript} \
-            --cacert ${imageCaBundle pkgs} \
-            ${nixpkgs.lib.concatMapStringsSep " " (path: "--removed ${path}") (imageDropped pkgs)}
+            --config ${pkgs.writeText "syncthing-plane-exporter-config.json" (builtins.toJSON (imageConfig pkgs))} \
+            --closure ${imageClosure pkgs} \
+            ${nixpkgs.lib.concatMapStringsSep " " (path: "--dropped ${path}") (imageDropped pkgs)}
           touch "$out"
         '';
       });

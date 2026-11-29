@@ -616,14 +616,14 @@ On NixOS, use the module of the flake. The API keys come from a dotenv file with
 }
 ```
 
-On Linux, the flake also builds the exporter as a container image, for `x86_64-linux` and `aarch64-linux`. The image holds the interpreter, the CA bundle of nixpkgs and the exporter script. It has no shell and no `PATH`, and it runs as user and group 65534. Build it on a Linux system, or with a Linux builder, and load it:
+On Linux, the flake also builds the exporter as a container image, for `x86_64-linux` and `aarch64-linux`. The image holds the interpreter, the CA bundle of nixpkgs and the exporter script. It holds no shell, and its config sets no `PATH`. It runs as user and group 65534. Build it on a Linux system, or with a Linux builder, and load it:
 
 ```console
 $ nix build .#packages.x86_64-linux.exporter-image
 $ docker load < result
 ```
 
-The image runs the exporter with `--config /etc/syncthing-plane/exporter.json`. Mount your configuration file at that path, and give the keys as environment variables, for example with `--env-file`. The exporter binds to loopback by default. So a container with its own network needs `--listen-address 0.0.0.0`, and then the arguments must name the configuration file again:
+The image runs the exporter with `--config /etc/syncthing-plane/exporter.json`. Mount your configuration file at that path. The user of the container must be able to read the file. Give the keys as environment variables, for example with `--env-file`. The exporter binds to loopback by default. So a container with its own network needs `--listen-address 0.0.0.0`. Arguments replace the default arguments, so they must name the configuration file again:
 
 ```console
 $ docker run --rm --env-file exporter.env \
@@ -631,6 +631,8 @@ $ docker run --rm --env-file exporter.env \
     -p 127.0.0.1:9174:9174 syncthing-plane-exporter:latest \
     --config /etc/syncthing-plane/exporter.json --listen-address 0.0.0.0
 ```
+
+In rootful Docker without user namespaces, user 65534 is also the user `nobody` of the host. A host process that runs as `nobody` can then read the keys in the environment of the exporter. So give the container a user ID that no other process uses, for example with `--user`, or use rootless Podman.
 
 This repository publishes no image to a registry.
 

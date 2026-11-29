@@ -1,0 +1,118 @@
+"""The image check: each rule has a red side.
+
+The images here are synthetic docker archives with one layer of empty
+files. The `image` flake check runs the same script over the real image.
+"""
+import importlib.util
+import io
+import json
+import tarfile
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+CHECK = ROOT / 'nix' / 'image_check.py'
+
+spec = importlib.util.spec_from_file_location('image_check', CHECK)
+check = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check)
+
+PYTHON = '/nix/store/aaaa-python3'
+SCRIPT = '/nix/store/bbbb-syncthing_exporter.py'
+CACERT = '/nix/store/cccc-nss-cacert'
+BASH = '/nix/store/dddd-bash'
+BUNDLE = f'{CACERT}/etc/ssl/certs/ca-bundle.crt'
+DECLARED = {
+    'Entrypoint': [f'{PYTHON}/bin/python3', '-I', '-B', SCRIPT],
+    'Cmd': ['--config', '/etc/syncthing-plane/exporter.json'],
+    'User': '65534:65534',
+    'Env': [f'SSL_CERT_FILE={BUNDLE}'],
+    'ExposedPorts': {'9174/tcp': {}},
+}
+CLOSURE = [PYTHON, SCRIPT, CACERT, BASH]
+FILES = [f'{PYTHON}/bin/python3', SCRIPT, BUNDLE]
+
+
+def write_image(path, config, files, links=()):
+    layer = io.BytesIO()
+    with tarfile.open(fileobj=layer, mode='w') as inner:
+        for name in files:
+            inner.addfile(tarfile.TarInfo('.' + name))
+        for name, target in links:
+            info = tarfile.TarInfo('.' + name)
+            info.type, info.linkname = tarfile.SYMTYPE, target
+            inner.addfile(info)
+    parts = [('manifest.json', json.dumps([{'Config': 'config.json', 'Layers': ['layer/layer.tar']}]).encode()),
+             ('config.json', json.dumps({'config': config}).encode()),
+             ('layer/layer.tar', layer.getvalue())]
+    with tarfile.open(path, 'w:gz') as archive:
+        for name, data in parts:
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            archive.addfile(info, io.BytesIO(data))
+
+
+def run(tmp_path, capsys, config=None, files=FILES, links=(), declared=None):
+    image, declared_file, closure_file = tmp_path / 'image.tar.gz', tmp_path / 'config.json', tmp_path / 'closure'
+    write_image(image, DECLARED if config is None else config, files, links)
+    declared_file.write_text(json.dumps(DECLARED if declared is None else declared))
+    closure_file.write_text('\n'.join(CLOSURE) + '\n')
+    code = check.main([str(image), '--config', str(declared_file), '--closure', str(closure_file), '--dropped', BASH])
+    return code, capsys.readouterr().out
+
+
+def test_an_image_with_the_declared_config_and_the_closure_less_bash_passes(tmp_path, capsys):
+    assert run(tmp_path, capsys) == (0, 'image check: OK: 1 layers, 3 members, 3 store paths\n')
+
+
+@pytest.mark.parametrize('change, message', [
+    ({'Cmd': ['--config', '/other.json']}, 'the config field Cmd is not the declared value'),
+    ({'User': '0:0'}, 'the config field User is not the declared value'),
+    ({'Env': [f'SSL_CERT_FILE={BUNDLE}', 'PATH=/bin']}, 'the config field Env is not the declared value'),
+])
+def test_a_config_that_is_not_the_declared_config_fails(tmp_path, capsys, change, message):
+    code, out = run(tmp_path, capsys, config={**DECLARED, **change})
+    assert (code, out) == (1, f'image check: FAIL: {message}\n')
+
+
+@pytest.mark.parametrize('change, message', [
+    ({'User': '0:0'}, 'the user is root'),
+    ({'User': 'root'}, 'the user is root'),
+    ({'Entrypoint': [f'{PYTHON}/bin/python3', '-B', SCRIPT]}, 'the entrypoint does not run Python with -I'),
+    ({'Env': [f'SSL_CERT_FILE={BUNDLE}', 'PATH=/bin']}, 'the environment sets PATH'),
+    ({'Env': []}, 'the environment names no CA bundle'),
+])
+def test_a_declared_config_that_breaks_a_rule_fails(tmp_path, capsys, change, message):
+    """The rules hold even when the flake declares the wrong value."""
+    config = {**DECLARED, **change}
+    code, out = run(tmp_path, capsys, config=config, declared=config)
+    assert (code, out) == (1, f'image check: FAIL: {message}\n')
+
+
+@pytest.mark.parametrize('extra, message', [
+    (['/bin/sh'], 'a bin or sbin directory holds a shell'),
+    ([f'{PYTHON}/bin/bash'], 'a bin or sbin directory holds a shell'),
+    ([f'{BASH}/share/doc'], 'a layer holds a part of a dropped store path'),
+    (['/nix/store/eeee-extra/lib/libextra.so'], 'the layers hold 4 store paths, not the 3 of the closure less the dropped paths'),
+])
+def test_a_layer_that_holds_more_than_the_closure_less_bash_fails(tmp_path, capsys, extra, message):
+    code, out = run(tmp_path, capsys, files=FILES + extra)
+    assert (code, out) == (1, f'image check: FAIL: {message}\n')
+
+
+def test_a_link_into_a_dropped_path_fails(tmp_path, capsys):
+    code, out = run(tmp_path, capsys, links=[(f'{PYTHON}/bin/sh-link', f'{BASH}/bin/sh')])
+    assert (code, out) == (1, 'image check: FAIL: a layer holds a link into a dropped store path\n')
+
+
+def test_a_layer_that_lacks_a_store_path_of_the_closure_fails(tmp_path, capsys):
+    code, out = run(tmp_path, capsys, files=[name for name in FILES if name != SCRIPT])
+    assert (code, out) == (1, 'image check: FAIL: the layers hold 2 store paths, not the 3 of the closure less the dropped paths\n')
+
+
+@pytest.mark.parametrize('missing', [f'{PYTHON}/bin/python3', BUNDLE])
+def test_a_file_that_the_config_names_must_be_in_a_layer(tmp_path, capsys, missing):
+    files = [name for name in FILES if name != missing] + [missing.rsplit('/', 1)[0] + '/other']
+    code, out = run(tmp_path, capsys, files=files)
+    assert (code, out) == (1, 'image check: FAIL: a file that the config names is not in a layer\n')

@@ -1,20 +1,23 @@
 """Check the exporter container image that the flake builds.
 
-usage: python3 -I -B image_check.py IMAGE --python P --script S --cacert C --removed R [--removed R ...]
+usage: python3 -I -B image_check.py IMAGE --config CONFIG.json --closure PATHS --dropped R [--dropped R ...]
 
-IMAGE is the docker archive from `dockerTools.buildLayeredImage` (gzip). P, S and
-C are the store paths that the image config names. Each R is a store path that
-the layering pipeline drops from the image, such as the bash that Python names
-for `subprocess`.
+IMAGE is the docker archive from `dockerTools.buildLayeredImage`. CONFIG.json
+is the image config that the flake declares. PATHS is the closure of the image
+contents, one store path for each line. Each R is a store path that the flake
+leaves out of the image, such as the bash that Python names for `subprocess`.
 
 The check reads the image config and the member names of every layer. It
 fails when:
 
-- the config is not the one that the flake declares: the entrypoint, the
-  arguments, a user that is not root, no PATH, the CA bundle, the port;
-- a layer holds a shell, or any part of a dropped store path;
-- a layer holds a symbolic link into a dropped store path;
-- the interpreter, the script or the CA bundle is not in a layer.
+- the config is not the declared config;
+- the user is root, the entrypoint does not run Python with -I, or the
+  environment sets PATH;
+- a bin or sbin directory in a layer holds a shell;
+- a layer holds a part of a dropped store path, or a link into one;
+- the store paths in the layers are not the closure less the dropped paths;
+- the interpreter, the script or the CA bundle that the config names is not
+  in a layer.
 
 It prints counts only.
 """
@@ -25,83 +28,97 @@ import sys
 import tarfile
 
 SHELLS = {'sh', 'bash', 'dash', 'ash', 'zsh', 'ksh', 'mksh', 'csh', 'tcsh', 'fish', 'busybox', 'toybox'}
-EXPECTED_CMD = ['--config', '/etc/syncthing-plane/exporter.json']
-EXPECTED_USER = '65534:65534'
-EXPECTED_PORT = '9174/tcp'
+STORE = '/nix/store/'
 
 
-def fail(message):
-    print(f'image check: FAIL: {message}')
-    sys.exit(1)
+class CheckError(Exception):
+    pass
 
 
 def read_image(path):
-    """The image config, and (name, link target or None) for each member of each layer."""
+    """The image config, the layer count, and (name, link target or None) for each member of each layer."""
     members = []
     with tarfile.open(path, 'r:*') as archive:
         manifest = json.load(archive.extractfile('manifest.json'))
         if len(manifest) != 1:
-            fail(f'the archive holds {len(manifest)} images, not 1')
-        config = json.load(archive.extractfile(manifest[0]['Config']))
+            raise CheckError(f'the archive holds {len(manifest)} images, not 1')
+        image_config = json.load(archive.extractfile(manifest[0]['Config']))
         layers = manifest[0]['Layers']
         for layer in layers:
             with tarfile.open(fileobj=archive.extractfile(layer), mode='r:*') as inner:
                 for member in inner.getmembers():
-                    link = member.linkname if (member.issym() or member.islnk()) else None
                     name = member.name[2:] if member.name.startswith('./') else member.name
+                    link = member.linkname if (member.issym() or member.islnk()) else None
                     members.append(('/' + name.lstrip('/'), link))
-    return config, len(layers), members
+    return image_config, len(layers), members
 
 
-def check_config(config, args):
-    c = config.get('config') or {}
-    if c.get('Entrypoint') != [args.python, '-I', '-B', args.script]:
-        fail('the entrypoint is not the interpreter with -I -B and the exporter script')
-    if c.get('Cmd') != EXPECTED_CMD:
-        fail('the arguments are not the default configuration path')
-    if c.get('User') != EXPECTED_USER:
-        fail('the user is not 65534:65534')
-    env = c.get('Env') or []
-    if any(item.split('=', 1)[0] == 'PATH' for item in env):
-        fail('the environment sets PATH')
-    if f'SSL_CERT_FILE={args.cacert}' not in env:
-        fail('the environment does not name the CA bundle')
-    if list((c.get('ExposedPorts') or {})) != [EXPECTED_PORT]:
-        fail('the exposed ports are not 9174/tcp only')
+def check_config(actual, declared):
+    """The container config of the image against the declared config. Returns the CA bundle path."""
+    for key, value in declared.items():
+        if actual.get(key) != value:
+            raise CheckError(f'the config field {key} is not the declared value')
+    if str(actual.get('User', '')).split(':')[0] in ('', '0', 'root'):
+        raise CheckError('the user is root')
+    entrypoint = actual.get('Entrypoint') or []
+    if len(entrypoint) < 3 or '-I' not in entrypoint[1:-1]:
+        raise CheckError('the entrypoint does not run Python with -I')
+    env = dict(item.split('=', 1) for item in actual.get('Env') or [])
+    if 'PATH' in env:
+        raise CheckError('the environment sets PATH')
+    if 'SSL_CERT_FILE' not in env:
+        raise CheckError('the environment names no CA bundle')
+    return env['SSL_CERT_FILE']
 
 
 def under(path, root):
     return path == root or path.startswith(root.rstrip('/') + '/')
 
 
-def check_layers(members, args):
-    names = {name for name, _ in members}
+def store_path_of(name):
+    return '/'.join(name.split('/')[:4]) if name.startswith(STORE) and name.count('/') >= 3 else None
+
+
+def check_layers(members, closure, dropped, needed):
     for name, link in members:
         if posixpath.basename(name) in SHELLS and posixpath.basename(posixpath.dirname(name)) in ('bin', 'sbin'):
-            fail('a layer holds a shell')
-        for removed in args.removed:
-            if under(name, removed):
-                fail('a layer holds a part of a dropped store path')
-            if link is not None and removed in link:
-                fail('a layer holds a link into a dropped store path')
-    for needed in (args.python, args.script, args.cacert):
-        if needed not in names:
-            fail('a file that the config names is not in a layer')
+            raise CheckError('a bin or sbin directory holds a shell')
+        for path in dropped:
+            if under(name, path):
+                raise CheckError('a layer holds a part of a dropped store path')
+            if link is not None and path in link:
+                raise CheckError('a layer holds a link into a dropped store path')
+    present = {store_path_of(name) for name, _ in members} - {None}
+    if present != set(closure) - set(dropped):
+        raise CheckError(f'the layers hold {len(present)} store paths, not the {len(set(closure) - set(dropped))} of the closure less the dropped paths')
+    names = {name for name, _ in members}
+    for path in needed:
+        if path not in names:
+            raise CheckError('a file that the config names is not in a layer')
+    return present
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Check the exporter container image.')
     parser.add_argument('image')
-    parser.add_argument('--python', required=True)
-    parser.add_argument('--script', required=True)
-    parser.add_argument('--cacert', required=True)
-    parser.add_argument('--removed', action='append', required=True)
+    parser.add_argument('--config', required=True, help='the declared image config (JSON)')
+    parser.add_argument('--closure', required=True, help='the closure of the image contents, one store path for each line')
+    parser.add_argument('--dropped', action='append', required=True, help='a store path that the image leaves out')
     args = parser.parse_args(argv)
-    config, layer_count, members = read_image(args.image)
-    check_config(config, args)
-    check_layers(members, args)
-    store_paths = {'/'.join(name.split('/')[:4]) for name, _ in members if name.startswith('/nix/store/')}
-    print(f'image check: OK: {layer_count} layers, {len(members)} members, {len(store_paths)} store paths')
+    with open(args.config) as handle:
+        declared = json.load(handle)
+    with open(args.closure) as handle:
+        closure = [line.strip() for line in handle if line.strip()]
+    try:
+        image_config, layer_count, members = read_image(args.image)
+        actual = image_config.get('config') or {}
+        ca_bundle = check_config(actual, declared)
+        entrypoint = actual['Entrypoint']
+        present = check_layers(members, closure, args.dropped, (entrypoint[0], entrypoint[-1], ca_bundle))
+    except CheckError as exc:
+        print(f'image check: FAIL: {exc}')
+        return 1
+    print(f'image check: OK: {layer_count} layers, {len(members)} members, {len(present)} store paths')
     return 0
 
 
