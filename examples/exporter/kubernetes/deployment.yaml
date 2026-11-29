@@ -1,5 +1,6 @@
-# The cluster pulls no image from this repository. Push the image to a
-# registry that your cluster reads, and name it below.
+# The Deployment never pulls the image: load it into each node. To use a
+# registry of your own, name the image there and set imagePullPolicy to
+# IfNotPresent (README, "The exporter").
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -19,19 +20,20 @@ spec:
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
-      # 65534 is the user of the image. A process on the node that runs as
-      # 65534 may be able to read the keys, so set an ID that no other
-      # process on the node uses (README, "The exporter").
+      # Not 65534, the user of the image: a process on the node that runs as
+      # 65534, such as a node exporter, may be able to read the keys. This ID
+      # is one that no other process on the node should use; change it if
+      # one does (README, "The exporter").
       securityContext:
         runAsNonRoot: true
-        runAsUser: 65534
-        runAsGroup: 65534
+        runAsUser: 10001
+        runAsGroup: 10001
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: exporter
           image: syncthing-plane-exporter:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Never
           # A pod has its own network, so the exporter binds to every address
           # of the pod. The NetworkPolicy admits the scraper only.
           args: ["--config", "/etc/syncthing-plane/exporter.json", "--listen-address", "0.0.0.0", "--port", "9174"]

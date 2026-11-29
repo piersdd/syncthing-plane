@@ -22,6 +22,8 @@ COMPOSE_CONFIG = EXAMPLES / 'exporter.json'
 KUBERNETES = EXAMPLES / 'kubernetes'
 KUBERNETES_VERSION = '1.33'
 PORT = 9174
+TARGET_PORT = 8384
+USER = 10001  # not 65534, the user of the image
 LABELS = {'app.kubernetes.io/name': 'syncthing-plane-exporter'}
 
 
@@ -33,7 +35,7 @@ def require(what, found):
     return found
 
 
-def yaml():
+def yaml_module():
     try:
         import yaml as module
     except ImportError:
@@ -63,7 +65,7 @@ def arg_after(args, flag):
 # --- placement 1: compose ----------------------------------------------------
 
 def compose_service():
-    services = yaml().safe_load(COMPOSE.read_text())['services']
+    services = yaml_module().safe_load(COMPOSE.read_text())['services']
     assert list(services) == ['exporter']
     return services['exporter']
 
@@ -71,6 +73,7 @@ def compose_service():
 def test_compose_uses_the_host_network_and_no_privilege():
     service = compose_service()
     assert service['image'] == 'syncthing-plane-exporter:latest'
+    assert service['pull_policy'] == 'never'
     assert service['network_mode'] == 'host'
     assert 'ports' not in service  # the host network publishes nothing
     assert service['read_only'] is True
@@ -78,7 +81,7 @@ def test_compose_uses_the_host_network_and_no_privilege():
     assert 'no-new-privileges:true' in service['security_opt']
     for key in ('privileged', 'cap_add', 'pid', 'ipc', 'devices'):
         assert key not in service
-    assert str(service.get('user', '65534')).split(':')[0] != '0'
+    assert service['user'] == f'{USER}:{USER}'
 
 
 def test_compose_mounts_the_configuration_at_the_path_that_it_names():
@@ -113,7 +116,7 @@ def test_compose_file_passes_docker_compose_config(tmp_path):
 # --- placement 2: Kubernetes -------------------------------------------------
 
 def manifests():
-    loader = yaml()
+    loader = yaml_module()
     documents = []
     for path in sorted(KUBERNETES.glob('*.yaml')):
         documents.extend(doc for doc in loader.safe_load_all(path.read_text()) if doc)
@@ -129,6 +132,11 @@ def one(kind):
 def test_kubernetes_holds_one_of_each_kind_and_no_secret():
     kinds = sorted(doc['kind'] for doc in manifests())
     assert kinds == ['ConfigMap', 'Deployment', 'Namespace', 'NetworkPolicy', 'Service']
+
+
+def test_kubernetes_namespace_comes_first_so_one_apply_of_the_directory_works():
+    first = sorted(KUBERNETES.glob('*.yaml'))[0]
+    assert [doc['kind'] for doc in yaml_module().safe_load_all(first.read_text()) if doc] == ['Namespace']
 
 
 def test_kubernetes_namespace_enforces_the_restricted_standard():
@@ -152,7 +160,7 @@ def test_kubernetes_pod_runs_without_privilege():
     pod = one('Deployment')['spec']['template']['spec']
     assert pod['automountServiceAccountToken'] is False
     assert pod['securityContext'] == {
-        'runAsNonRoot': True, 'runAsUser': 65534, 'runAsGroup': 65534, 'seccompProfile': {'type': 'RuntimeDefault'},
+        'runAsNonRoot': True, 'runAsUser': USER, 'runAsGroup': USER, 'seccompProfile': {'type': 'RuntimeDefault'},
     }
     for key in ('hostNetwork', 'hostPID', 'hostIPC'):
         assert key not in pod
@@ -160,7 +168,7 @@ def test_kubernetes_pod_runs_without_privilege():
     assert container['securityContext'] == {
         'allowPrivilegeEscalation': False, 'readOnlyRootFilesystem': True, 'capabilities': {'drop': ['ALL']},
     }
-    assert container['imagePullPolicy'] == 'IfNotPresent'
+    assert container['imagePullPolicy'] == 'Never'
 
 
 def test_kubernetes_pod_reads_the_configuration_at_the_path_that_it_names():
@@ -202,7 +210,7 @@ def test_kubernetes_policy_admits_the_scraper_and_reaches_dns_and_the_targets_on
     assert set(dns_peer) == {'namespaceSelector', 'podSelector'}
     [block] = targets['to']
     assert list(block) == ['ipBlock'] and block['ipBlock']['cidr'] == '192.0.2.0/24'
-    assert targets['ports'] == [{'protocol': 'TCP', 'port': 8384}]
+    assert targets['ports'] == [{'protocol': 'TCP', 'port': TARGET_PORT}]
     for rule in spec['ingress'] + spec['egress']:
         assert rule.get('from', rule.get('to')) and rule.get('ports')  # no rule admits every peer or port
 

@@ -531,7 +531,7 @@ The four files must stay together. Each script imports `registry_model.py` from 
 
 The [read API](#the-read-api) is one more file, `syncthing_plane_api.py`, in the same directory. It also needs `git`.
 
-The [exporter](#the-exporter) is optional, and it is one file, `exporter/syncthing_exporter.py`. It uses the standard library only and imports no other file of this repository, so it can live in any directory. Run it with `python3 -B <directory>/syncthing_exporter.py --config exporter.json`. Without Nix, a container needs an image that you build yourself, with Python and this file.
+The [exporter](#the-exporter) is one file, `exporter/syncthing_exporter.py`. It uses the standard library only. It imports no other file of this repository, so it can live in any directory. Run it with `python3 -B <directory>/syncthing_exporter.py --config exporter.json`. Without Nix, a container needs an image that you build yourself, with Python and this file.
 
 ## A registry repository
 
@@ -604,9 +604,9 @@ Five limits apply to a target:
 - A loopback GUI refuses a request whose `Host` header is not loopback. A proxy that sets `Host` to the loopback address passes that check. A proxy that passes the client's `Host` header, as `tailscale serve` does, needs the GUI option `insecureSkipHostcheck`. That option turns off the Syncthing defence against DNS rebinding: a web page in a browser on the node can then reach the GUI on loopback, without the proxy. So with the option on, set a GUI user and password.
 - Without such a proxy, a remote exporter can read only the nodes that you configure by hand, such as the NAS in the example. For a node that `syncthing-converge` manages, the other choice is to run the exporter on the node itself.
 
-The exporter can run in three places:
+The exporter has three placements, the places where it can run:
 
-1. On the Syncthing host, as a service or as a container on the host network. The exporter reads the GUI on loopback, so the key stays on its node, and the GUI host check passes. A scraper must reach the node. [`examples/exporter/compose.yaml`](examples/exporter/compose.yaml) is an example.
+1. On the Syncthing host, as a service or as a container on the host network. The exporter reads the GUI on loopback, so the key stays on its node, and the GUI host check passes. A scraper must reach the node. [`examples/exporter/compose.yaml`](examples/exporter/compose.yaml) is an example. A loopback URL needs GUI TLS off. With GUI TLS on, Syncthing answers an `http://` request with a redirect to `https://`, and the exporter follows no redirect. `https://127.0.0.1` fails the host name check.
 2. In Kubernetes on a private network. One exporter reads many nodes, so it holds every key. The limits above apply: a node that `syncthing-converge` manages needs a proxy that serves its GUI. [`examples/exporter/kubernetes/`](examples/exporter/kubernetes/) holds plain manifests and a NetworkPolicy.
 3. As a service on another host, for example with the NixOS module below. The limits above apply.
 
@@ -650,23 +650,31 @@ In rootful Docker or rootful Podman without user namespaces, user 65534 is also 
 
 This repository publishes no image to a registry.
 
-[`examples/exporter/compose.yaml`](examples/exporter/compose.yaml) runs the image on the host network (placement 1). The container has a read-only root, no capabilities and `no-new-privileges`. The exporter reads the GUI at `127.0.0.1:8384`, and it serves `/metrics` on `127.0.0.1:9174`. Put `exporter.json` beside the compose file, and an `exporter.env` file with one `NAME=key` line for each `apiKeyEnv`. Then run `docker compose up -d`. A scraper on another host needs a different `--listen-address`: an address on a private network, which a firewall limits to the scraper.
+[`examples/exporter/compose.yaml`](examples/exporter/compose.yaml) runs the image on the host network (placement 1). The container runs as user 10001, with a read-only root, no capabilities and `no-new-privileges`. Compose never pulls the image (`pull_policy: never`). The exporter reads the GUI at `127.0.0.1:8384`, and it serves `/metrics` on `127.0.0.1:9174`. Put `exporter.json` beside the compose file, and an `exporter.env` file with one `NAME=key` line for each `apiKeyEnv`. Then run `docker compose up -d`. A scraper on another host needs a different `--listen-address`: an address on a private network, which a firewall limits to the scraper.
 
 [`examples/exporter/kubernetes/`](examples/exporter/kubernetes/) holds plain manifests for placement 2, with no Helm chart:
 
-- a namespace that enforces the `restricted` Pod Security Standard;
+- a Namespace that enforces the `restricted` Pod Security Standard;
 - a ConfigMap with the configuration;
-- a Deployment that runs as user 65534, with a read-only root and no service account token;
+- a Deployment that runs as user 10001, with a read-only root and no service account token;
 - a Service on port 9174;
 - a NetworkPolicy.
 
-The manifests hold no Secret. Create it from your dotenv file:
+The manifests hold no Secret. Create the Namespace first, then the Secret from your dotenv file, then the rest:
 
 ```console
+$ kubectl apply -f examples/exporter/kubernetes/00-namespace.yaml
 $ kubectl -n syncthing-plane create secret generic syncthing-plane-exporter --from-env-file=exporter.env
+$ kubectl apply -f examples/exporter/kubernetes/
 ```
 
-The Deployment does not pull the image (`imagePullPolicy: IfNotPresent`). Load the image into each node, or push it to a registry of your own and change `image`. The Deployment runs the exporter as user 65534, the user of the image. A process on the node that runs as 65534 may be able to read the keys, for example a pod with the host PID namespace. So set `runAsUser` and `runAsGroup` to an ID that no other process on the node uses. The NetworkPolicy admits one scraper on port 9174: pods labelled `app.kubernetes.io/name: prometheus` in the namespace `monitoring`. It lets the exporter reach DNS, and the targets on port 8384 in the range of its `ipBlock`. Edit both rules for your cluster. A NetworkPolicy has an effect only when the network plugin of the cluster enforces it.
+The Deployment never pulls the image (`imagePullPolicy: Never`), so load the image into each node. To use a registry of your own, name the image there and set `imagePullPolicy: IfNotPresent`.
+
+The Deployment runs the exporter as user 10001, not as 65534, the user of the image. A process on the node that runs as 65534 may be able to read the keys, for example a node exporter with the host PID namespace. If another process on the node uses 10001, set `runAsUser` and `runAsGroup` to a free ID.
+
+The ConfigMap names `http://` targets. With such a URL, each key travels in clear text to its node, so use it only on a network that you trust. For `https://`, add a `caFile` for each target, and mount the CA files in the pod.
+
+The NetworkPolicy admits one scraper on port 9174: pods labelled `app.kubernetes.io/name: prometheus` in the namespace `monitoring`. It lets the exporter reach DNS, and the targets on port 8384 in the range of its `ipBlock`. Edit both rules for your cluster, including the target port: a proxy that serves a GUI can use another port, for example 443. A NetworkPolicy has an effect only when the network plugin of the cluster enforces it.
 
 [`dashboards/syncthing-plane.json`](dashboards/syncthing-plane.json) is a Grafana dashboard for these metrics. Import it and select your Prometheus data source.
 
@@ -706,15 +714,22 @@ Run every check that the flake declares:
 $ nix flake check
 ```
 
-The flake has four checks. `tests` runs the whole suite with pytest. `package` starts the packaged commands. `scrub` runs the personal-data gate over every file. `module` evaluates the exporter module in a NixOS configuration.
+The flake has four checks on each system:
 
-To run the suite without the flake, you need Python with pytest, and Syncthing on `PATH`:
+- `tests` runs the whole suite with pytest;
+- `package` starts the packaged commands;
+- `scrub` runs the personal-data gate over every file;
+- `module` evaluates the exporter module in a NixOS configuration.
+
+On Linux, a fifth check, `image`, builds the container image and checks it.
+
+To run the suite without the flake, you need Python with pytest and PyYAML. You also need these on `PATH`: Syncthing, OpenSSL, `docker-compose` and `kubectl-validate`.
 
 ```console
 $ python3 -B -m pytest -q -p no:cacheprovider
 ```
 
-Every fixture is synthetic. Some tests start a real Syncthing daemon on loopback in a temporary directory. Without Syncthing on `PATH`, those tests skip. Set `ST_REQUIRE_SYNCTHING=1` to make a missing daemon a failure; the flake check sets it.
+Every fixture is synthetic. Some tests start a real Syncthing daemon on loopback in a temporary directory. A test that needs a missing tool skips. Set `ST_REQUIRE_SYNCTHING=1` to make a missing daemon or tool a failure; the flake check sets it.
 
 [`tests/test_example_registry.py`](tests/test_example_registry.py) loads the example registry and runs the quick start, so the example stays valid.
 

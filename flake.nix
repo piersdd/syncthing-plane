@@ -30,7 +30,7 @@
       packageSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles exporterScript ]; };
 
       # The tests read the tool, the exporter, the dashboard, the scrub gate,
-      # the image check and the example registry.
+      # the image check, the examples, and this file for the image config.
       testSrc = fs.toSource { root = ./.; fileset = fs.unions [ toolFiles ./exporter ./dashboards ./tests ./ci ./nix/image_check.py ./examples ./flake.nix ]; };
 
       # Command name -> script.

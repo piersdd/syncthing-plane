@@ -3,6 +3,10 @@
 #
 #   kubectl -n syncthing-plane create secret generic syncthing-plane-exporter \
 #     --from-env-file=exporter.env
+#
+# With an http:// URL, each key travels in clear text to its node. Use such
+# a URL only on a network that you trust. For https://, add a caFile for
+# each target and mount the CA files in the pod (README, "The exporter").
 apiVersion: v1
 kind: ConfigMap
 metadata:
