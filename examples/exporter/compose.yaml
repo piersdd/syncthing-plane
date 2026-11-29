@@ -1,0 +1,34 @@
+# Placement 1: the exporter as a container on the Syncthing host.
+#
+# The container uses the host network, so it reads the GUI of the node on
+# loopback. The API key stays on the node, and the GUI host check passes.
+# A scraper must reach the bind address below.
+#
+# Next to this file:
+#   exporter.json  the configuration (see the example beside this file)
+#   exporter.env   one NAME=key line for each apiKeyEnv; keep it mode 0600
+#
+#   docker compose up -d
+services:
+  exporter:
+    # Build and load it from the flake: README, "The exporter".
+    image: syncthing-plane-exporter:latest
+    pull_policy: never
+    network_mode: host
+    # Not 65534, the user of the image. In rootful Docker, 65534 is the user
+    # nobody of the host, and a host process that runs as nobody may be able
+    # to read the keys. If another process on the host uses 10001, set a free
+    # ID (README, "The exporter"). The user must be able to read
+    # exporter.json.
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    env_file: exporter.env
+    volumes:
+      - ./exporter.json:/etc/syncthing-plane/exporter.json:ro
+    # 127.0.0.1 suits a scraper on the same host. For a scraper on another
+    # host, bind to the node's address on a private network. The exporter
+    # has no authentication.
+    command: ["--config", "/etc/syncthing-plane/exporter.json", "--listen-address", "127.0.0.1", "--port", "9174"]
+    restart: unless-stopped

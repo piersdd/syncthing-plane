@@ -1,0 +1,11 @@
+# Placement 2: one exporter in Kubernetes reads many nodes on a private
+# network. It holds the API key of each node. Each node needs a proxy that
+# serves its GUI (README, "The exporter", limits).
+#
+# The namespace enforces the "restricted" Pod Security Standard.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: syncthing-plane
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
