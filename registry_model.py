@@ -332,6 +332,10 @@ def _read(path):
         data = Path(path).read_bytes()
     except OSError as e:
         raise RegistryError('registry-readable', f'cannot read registry file {json.dumps(str(path))} ({type(e).__name__})') from None
+    return data, _decode(data)
+
+
+def _decode(data):
     try:
         reg = json.loads(data)
     except RecursionError:
@@ -339,7 +343,7 @@ def _read(path):
     except (ValueError, UnicodeDecodeError) as e:
         raise RegistryError('schema', f'/: JSON {e}') from e
     _check_depth(reg)
-    return data, reg
+    return reg
 
 
 def load(path, declared=False):
@@ -348,6 +352,14 @@ def load(path, declared=False):
     not its base: a registry written before the rule stays readable, and
     the next change must declare."""
     data, reg = _read(path)
+    _validated(reg, data, declared)
+    return reg
+
+
+def loads(data, declared=False):
+    """load() for the bytes of a registry that the caller has read, for
+    example the blob of one commit. The same checks run."""
+    reg = _decode(data)
     _validated(reg, data, declared)
     return reg
 
@@ -771,11 +783,17 @@ def derive_intent(before, after):
     raise RegistryError('one-intent', 'not a known intent')
 
 
+def matrix_rows(reg):
+    """The membership matrix: one (folder ID, {device: type}) pair for each
+    folder, in folder ID order. `st-registry matrix` and the read API both
+    use it, so the two cannot disagree."""
+    return [(fid, resolve_members(reg, fid)) for fid in sorted(reg['folders'])]
+
+
 def matrix(reg):
     devs = sorted(reg['devices'])
     lines = ['| folder | ' + ' | '.join(devs) + ' |', '|---|' + '---|' * len(devs)]
-    for fid in sorted(reg['folders']):
-        members = resolve_members(reg, fid)
+    for fid, members in matrix_rows(reg):
         lines.append('| ' + ' | '.join([fid] + [members.get(dev, '-') for dev in devs]) + ' |')
     return '\n'.join(lines) + '\n'
 

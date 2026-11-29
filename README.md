@@ -494,7 +494,7 @@ The key in such a file must equal the key in the daemon's configuration. The too
 
 ## Deployment with Nix
 
-The flake has one package, `syncthing-plane`, with both commands and the [exporter](#the-exporter). It is also `packages.<system>.default`. The systems are `aarch64-darwin`, `aarch64-linux` and `x86_64-linux`.
+The flake has one package, `syncthing-plane`, with both commands, the [exporter](#the-exporter) and the [read API](#the-read-api). It is also `packages.<system>.default`. The systems are `aarch64-darwin`, `aarch64-linux` and `x86_64-linux`.
 
 Run a command from a checkout:
 
@@ -528,6 +528,8 @@ The tool needs Python 3.9 or later and uses the standard library only. It runs o
 2. Run a command with `python3 -B <directory>/st_registry.py` or `python3 -B <directory>/syncthing_converge.py`.
 
 The four files must stay together. Each script imports `registry_model.py` from its own directory, and the model reads the schema from beside itself. `-B` stops Python from writing a bytecode cache into that directory.
+
+The [read API](#the-read-api) is one more file, `syncthing_plane_api.py`, in the same directory. It also needs `git`.
 
 ## A registry repository
 
@@ -611,6 +613,34 @@ On NixOS, use the module of the flake. The API keys come from a dotenv file with
 ```
 
 [`dashboards/syncthing-plane.json`](dashboards/syncthing-plane.json) is a Grafana dashboard for these metrics. Import it and select your Prometheus data source.
+
+## The read API
+
+[`syncthing_plane_api.py`](syncthing_plane_api.py) serves the registry as JSON, read-only. It is the read API of the management plane (Starbase ADR 0048 decision 5). It reads the registry from a git checkout and contacts no Syncthing daemon.
+
+```console
+$ python3 -B syncthing_plane_api.py --registry "$registry_checkout/registry.json"
+syncthing-plane-api: listening on 127.0.0.1:9175 (registry serial 7, commit 0123456789ab)
+```
+
+At start, the service:
+
+- reads the registry file once;
+- takes the commit from the HEAD of the file's git checkout;
+- refuses to start when the file differs from that commit, is not committed, or fails a registry check. A refusal exits 2.
+
+Two paths answer, to GET only:
+
+| Path | Answer |
+|---|---|
+| `/v1/intent` | `serial`, `commit`, and the `devices` and `folders` of the registry as written |
+| `/v1/matrix` | `serial`, `commit`, the sorted device names, and for each folder its members resolved to devices: the table that `st-registry matrix` prints |
+
+Every answer names the commit that it was built from. A commit after start changes no answer; restart the service to serve it. A GET of any other path gives 404. Any method other than GET gives 405 on every path, HEAD included; a health probe must use GET. Each error reply is JSON and holds no request content.
+
+The service writes no file, holds no API key, reads no Syncthing config and makes no name lookup. It runs `git` at start only. The packaged command names git from the flake's `nixpkgs`. Without Nix, git comes from `PATH`, or from the variable `SYNCTHING_PLANE_GIT`.
+
+The service serves on `127.0.0.1:9175` by default, and it has no authentication. The registry holds no secret, but keep the service on loopback or behind a proxy that authenticates.
 
 ## Development
 

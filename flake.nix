@@ -1,6 +1,6 @@
 {
   description =
-    "syncthing-plane: a registry-driven control plane for Syncthing (st-registry, syncthing-converge, syncthing-plane-exporter).";
+    "syncthing-plane: a registry-driven control plane for Syncthing (st-registry, syncthing-converge, syncthing-plane-exporter, syncthing-plane-api).";
 
   # nixpkgs pins the interpreter, Syncthing for the real-daemon tests, and the
   # `checks` test run. A consumer should set
@@ -14,13 +14,14 @@
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
       fs = nixpkgs.lib.fileset;
 
-      # The tool is three modules and one schema. Each script imports
+      # The tool is four modules and one schema. Each script imports
       # registry_model from its own directory, and registry_model reads the
-      # schema from beside itself, so the four files stay in one directory.
+      # schema from beside itself, so the five files stay in one directory.
       toolFiles = fs.unions [
         ./registry_model.py
         ./st_registry.py
         ./syncthing_converge.py
+        ./syncthing_plane_api.py
         ./registry.schema.json
       ];
       # The exporter is one more file. It imports nothing from the tool, so
@@ -37,10 +38,19 @@
         st-registry = "st_registry.py";
         syncthing-converge = "syncthing_converge.py";
         syncthing-plane-exporter = "syncthing_exporter.py";
+        syncthing-plane-api = "syncthing_plane_api.py";
       };
 
-      # One package, three commands. Every script uses the Python standard
-      # library only, so the closure is the interpreter and the five files.
+      # Command name -> variables that its wrapper exports. The read API runs
+      # git at start to read the registry commit, so its wrapper names git
+      # from the same nixpkgs.
+      commandEnv = pkgs: {
+        syncthing-plane-api = { SYNCTHING_PLANE_GIT = "${pkgs.git}/bin/git"; };
+      };
+
+      # One package, four commands. Every script uses the Python standard
+      # library only, so the closure is the interpreter, git for the read API
+      # and the six files.
       mkTool = pkgs:
         pkgs.runCommand "syncthing-plane"
           {
@@ -54,8 +64,13 @@
           mkdir -p "$lib" "$out/bin"
           cp ${packageSrc}/*.py ${packageSrc}/registry.schema.json ${packageSrc}/exporter/*.py "$lib/"
           ${nixpkgs.lib.concatStringsSep "\n" (nixpkgs.lib.mapAttrsToList (name: script: ''
-            printf '#!%s\nexec %s -B %s "$@"\n' \
-              ${pkgs.runtimeShell} ${pkgs.python3}/bin/python3 "$lib/${script}" > "$out/bin/${name}"
+            {
+              printf '#!%s\n' ${pkgs.runtimeShell}
+              ${nixpkgs.lib.concatStrings (nixpkgs.lib.mapAttrsToList (var: value: ''
+                printf 'export %s=%s\n' ${var} ${value}
+              '') ((commandEnv pkgs).${name} or { }))}
+              printf 'exec %s -B %s "$@"\n' ${pkgs.python3}/bin/python3 "$lib/${script}"
+            } > "$out/bin/${name}"
             chmod +x "$out/bin/${name}"
           '') commands)}
         '';
@@ -84,10 +99,10 @@
       checks = forAllSystems (pkgs: {
         # The whole suite. pkgs.syncthing is on PATH for the real-daemon
         # tests, and ST_REQUIRE_SYNCTHING turns a missing daemon into a
-        # failure, not a skip.
+        # failure, not a skip. The read API tests build git checkouts.
         tests = pkgs.runCommand "syncthing-plane-tests"
           {
-            nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.pytest ])) pkgs.syncthing ];
+            nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.pytest ])) pkgs.syncthing pkgs.git ];
           } ''
           cp -r ${testSrc} src
           chmod -R u+w src
@@ -154,6 +169,10 @@
           st-registry --help > /dev/null
           syncthing-converge --help > /dev/null
           syncthing-plane-exporter --help > /dev/null
+          syncthing-plane-api --help > /dev/null
+          # The read API wrapper names a git that runs.
+          git="$(sed -n 's/^export SYNCTHING_PLANE_GIT=//p' "$(command -v syncthing-plane-api)")"
+          "$git" --version > /dev/null
           touch "$out"
         '';
       });
